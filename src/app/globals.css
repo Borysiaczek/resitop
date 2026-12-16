@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --surface: #f6f5f2;
+  --surface-alt: #eeece6;
+  --text: #141619;
+  --text-muted: #4b5563;
+  --primary: #123c69;
+  --primary-hover: #0d2c4e;
+  --accent: #b84a27;
+  --accent-hover: #963b1d;
+  --green: #1b5e3a;
+  --border: #e2e0da;
+  --border-strong: #c8c4ba;
+}
+
+html.dark {
+  --bg: #0e1114;
+  --surface: #151a20;
+  --surface-alt: #1b222a;
+  --text: #f5f5f3;
+  --text-muted: #b4bcc6;
+  --primary: #4a90d9;
+  --primary-hover: #67a5e4;
+  --accent: #d8623b;
+  --accent-hover: #e47854;
+  --green: #38a169;
+  --border: #262c34;
+  --border-strong: #39424e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-green: var(--green);
+  --color-border: var(--border);
+  --font-sans: var(--font-archivo), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-archivo), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Architektoniczny focus ring */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Siatka konstrukcyjna tła technicznego (wzór SVG bez gradientów) */
+.blueprint-grid {
+  background-size: 32px 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%23123C69' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+html.dark .blueprint-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%234A90D9' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* Uwaga: brak animacji fade-in on scroll - treść widoczna natychmiast */
+
+/* =========================================================
+   ARKUSZ DRUKU A4 (@media print)
+   ========================================================= */
+.print-only-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .no-print,
+  header,
+  footer,
+  nav,
+  aside[data-cookie-banner],
+  [data-floating-controls],
+  [data-scroll-progress] {
+    display: none !important;
+  }
+
+  /* Gdy aktywny jest tryb druku karty przekroju technicznego */
+  body[data-print-mode="spec"] main > section:not(#przekroj-systemu),
+  body[data-print-mode="spec"] #przekroj-systemu .screen-only-spec {
+    display: none !important;
+  }
+
+  body[data-print-mode="spec"] #przekroj-systemu {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+
+  body[data-print-mode="spec"] .print-only-sheet {
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-only-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12pt;
+  }
+
+  .print-only-sheet th,
+  .print-only-sheet td {
+    border: 1px solid #000000;
+    padding: 6pt 8pt;
+    text-align: left;
+    vertical-align: top;
+    font-size: 9pt;
+  }
+
+  .print-only-sheet th {
+    background: #f0f0f0 !important;
+    font-weight: 700;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
 }
