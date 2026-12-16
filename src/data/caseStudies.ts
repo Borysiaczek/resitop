@@ -173,7 +173,7 @@ export const VIDEO_SLOTS: VideoSlot[] = [
     id: "vid-aplikacja-resurfacer",
     title: "Aplikacja warstw Resurfacer i Premix raklem gumowym",
     location: "Ace Tennis Raszyn",
-    durationLabel: "00:45 (slot MP4)",
+    durationLabel: "00:45",
     description:
       "Dokumentacja procesu nakładania żywic akrylowych na matę gumową 4 mm oraz wyznaczania linii turniejowych.",
     videoUrl: null,
@@ -184,7 +184,7 @@ export const VIDEO_SLOTS: VideoSlot[] = [
     id: "vid-montaz-padel",
     title: "Montaż konstrukcji stalowej i szkła hartowanego klatki padla",
     location: "Warszawa",
-    durationLabel: "01:10 (slot MP4)",
+    durationLabel: "01:10",
     description:
       "Skrót z montażu konstrukcji ocynkowanej RAL 7016, osadzania tafli szklanych 12 mm i szczotkowania trawy.",
     videoUrl: null,

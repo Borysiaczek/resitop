@@ -29,6 +29,8 @@ interface QuoteConfigContextValue {
   isSearchOpen: boolean;
   openSearch: () => void;
   closeSearch: () => void;
+  showClientNotes: boolean;
+  toggleClientNotes: () => void;
 }
 
 const DEFAULT_RAL: SelectedRalConfig = {
@@ -75,6 +77,7 @@ function getRalRaw(): string {
 export function QuoteConfigProvider({ children }: { children: React.ReactNode }) {
   const [ralOverride, setRalOverride] = useState<SelectedRalConfig | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [showClientNotes, setShowClientNotes] = useState(true);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -189,6 +192,7 @@ export function QuoteConfigProvider({ children }: { children: React.ReactNode })
 
   const openSearch = useCallback(() => setIsSearchOpen(true), []);
   const closeSearch = useCallback(() => setIsSearchOpen(false), []);
+  const toggleClientNotes = useCallback(() => setShowClientNotes((v) => !v), []);
 
   return (
     <QuoteConfigContext.Provider
@@ -200,6 +204,8 @@ export function QuoteConfigProvider({ children }: { children: React.ReactNode })
         isSearchOpen,
         openSearch,
         closeSearch,
+        showClientNotes,
+        toggleClientNotes,
       }}
     >
       {children}

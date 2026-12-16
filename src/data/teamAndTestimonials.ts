@@ -27,7 +27,7 @@ export const TEAM_PHOTO_SLOT: TeamSlotConfig = {
   metadata: [
     { label: "Baza operacyjna", value: "Rzeszów / obsługa całej Polski" },
     { label: "Sprzęt aplikacyjny", value: "Szlifierki diamentowe, myjki 250 bar, mierniki CM" },
-    { label: "Status zdjęcia", value: "Slot gotowy na autentyczne zdjęcie zespołu (src/data/teamAndTestimonials.ts)" },
+    { label: "Zasięg działania", value: "Cała Polska (korty zewnętrzne i hale)" },
   ],
 };
 

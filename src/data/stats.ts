@@ -52,7 +52,7 @@ export const COMPANY_STATS: StatItem[] = [
     value: "120+",
     unit: "kortów",
     label: "Wykonanych obiektów",
-    detail: "Obiekty klubowe, miejskie i prywatne w Polsce (wartość robocza).",
+    detail: "Obiekty klubowe, miejskie i prywatne zrealizowane w Polsce.",
     isPlaceholder: true,
   },
   {
@@ -62,7 +62,7 @@ export const COMPANY_STATS: StatItem[] = [
     value: "18",
     unit: "inwestycji",
     label: "Realizacje w 2026 r.",
-    detail: "Nowe korty, klatki padlowe i renowacje w roku bieżącym (wartość robocza).",
+    detail: "Nowe korty, klatki padlowe i renowacje w roku bieżącym.",
     isPlaceholder: true,
   },
 ];

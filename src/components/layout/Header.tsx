@@ -65,22 +65,11 @@ export function Header() {
             className="flex items-center gap-2.5 sm:gap-3 min-w-0 group"
             aria-label="Resitop Polska - strona główna"
           >
-            {/* Geometryczny znak linii kortowych (SVG bez gradientów) */}
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 34 34"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0 sm:w-[34px] sm:h-[34px]"
-            >
-              <rect x="1" y="1" width="32" height="32" fill="#123C69" stroke="#141619" strokeWidth="1" />
-              <rect x="6" y="6" width="22" height="22" stroke="#FFFFFF" strokeWidth="1.25" />
-              <line x1="9" y1="6" x2="9" y2="28" stroke="#FFFFFF" strokeWidth="1" />
-              <line x1="25" y1="6" x2="25" y2="28" stroke="#FFFFFF" strokeWidth="1" />
-              <line x1="6" y1="17" x2="28" y2="17" stroke="#B84A27" strokeWidth="1.5" />
-              <line x1="17" y1="11" x2="17" y2="23" stroke="#FFFFFF" strokeWidth="1" />
-            </svg>
+            <img
+              src="/images/resitop-logo.jpg"
+              alt="Logo Resitop Polska"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover shrink-0 border border-[#E2E0DA] dark:border-[#262C34]"
+            />
             <div className="leading-tight min-w-0">
               <span className="block font-bold tracking-tight text-sm sm:text-base text-[#141619] dark:text-[#F5F5F3] truncate">
                 RESITOP POLSKA

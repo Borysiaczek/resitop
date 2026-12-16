@@ -13,6 +13,7 @@ import { BeforeAfterSlider } from "@/components/interactive/BeforeAfterSlider";
 import { FaqAccordion } from "@/components/interactive/FaqAccordion";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { ClientNoteCard } from "@/components/ui/ClientNoteCard";
 
 export default function HomePage() {
   return (
@@ -132,11 +133,6 @@ export default function HomePage() {
               >
                 <div className="flex items-center justify-between font-mono text-[11px] text-[#4B5563] dark:text-[#B4BCC6] mb-3">
                   <span>{stat.code}</span>
-                  {stat.isPlaceholder && (
-                    <span className="px-1.5 py-0.5 border border-[#E2E0DA] dark:border-[#262C34] text-[10px]">
-                      DANE EDYTOWALNE
-                    </span>
-                  )}
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141619] dark:text-[#F5F5F3]">
@@ -157,6 +153,13 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+
+          <ClientNoteCard
+            className="mt-6"
+            title="Potwierdzenie liczb wykonawczych (pola 05 i 06)"
+            whatWeAdd="W polach 05 i 06 wyświetlimy dokładne, oficjalne statystyki firmy Resitop Polska: łączną liczbę wykonanych kortów od 2016 roku oraz aktualną liczbę inwestycji zrealizowanych w 2026 roku."
+            whatWeNeed="Prośba o podanie rzeczywistej łącznej liczby wykonanych kortów (obecnie robocze 120+) oraz liczby projektów z bieżącego roku (obecnie 18)."
+          />
         </div>
       </section>
 
@@ -386,14 +389,14 @@ export default function HomePage() {
               />
             </div>
 
-            {/* Przygotowany slot na krótkie materiały wideo z realizacji */}
+            {/* Materiały wideo z realizacji */}
             <div className="lg:col-span-4 space-y-4">
               <div className="p-4 border border-[#E2E0DA] dark:border-[#262C34] bg-[#FFFFFF] dark:bg-[#0E1114]">
                 <div className="font-mono text-xs uppercase tracking-wider text-[#123C69] dark:text-[#4A90D9] mb-1">
                   MATERIAŁY WIDEO Z REALIZACJI
                 </div>
                 <p className="text-xs text-[#4B5563] dark:text-[#B4BCC6]">
-                  Dedykowane sloty techniczne pod krótkie klipy z aplikacji warstw i montażu konstrukcji (konfiguracja w <code className="font-mono">src/data/caseStudies.ts</code>).
+                  Krótkie materiały pokazujące kolejne etapy aplikacji warstw akrylowych oraz montażu konstrukcji klatek i hal.
                 </p>
               </div>
 
@@ -420,7 +423,7 @@ export default function HomePage() {
                       />
                       <div className="absolute inset-0 bg-[#141619]/60 flex flex-col items-start justify-end p-4 text-white">
                         <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-white mb-1.5">
-                          SLOT WIDEO MP4 / {slot.durationLabel}
+                          MATERIAŁ WIDEO / {slot.durationLabel}
                         </span>
                         <span className="text-xs font-semibold">{slot.location}</span>
                       </div>
@@ -438,6 +441,13 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+
+          <ClientNoteCard
+            className="mt-8"
+            title="Autentyczne zdjęcia obiektów, para Przed/Po oraz krótkie filmy z budowy"
+            whatWeAdd="W sekcji realizacji, w porównaniu Przed/Po oraz w bocznych kafelkach wideo podłączymy prawdziwe zdjęcia i nagrania z Państwa inwestycji (Ace Tennis Raszyn, Warszawa, Tarnowo Podgórne, Rzeszów, Podkowa Leśna, Gościno)."
+            whatWeNeed="Po 2–3 zdjęcia w dobrej jakości z wymienionych realizacji, parę zdjęć Przed i Po z jednego wybranego remontu kortu (najlepiej z tego samego narożnika lub linii końcowej) oraz 1–2 krótkie ujęcia wideo z budowy (20–60 s, wystarczą nagrania pionowe lub poziome z telefonu)."
+          />
         </div>
       </section>
 
@@ -465,21 +475,12 @@ export default function HomePage() {
                   className="w-full h-full min-h-[280px] object-cover"
                 />
               ) : (
-                <div className="h-full min-h-[280px] p-8 blueprint-grid flex flex-col justify-between bg-[#FFFFFF] dark:bg-[#0E1114]">
-                  <div className="font-mono text-xs uppercase tracking-wider text-[#123C69] dark:text-[#4A90D9]">
-                    DEDYKOWANY SLOT NA ZDJĘCIE ZESPOŁU NA KORCIE
-                  </div>
-                  <div className="my-6 border border-dashed border-[#C8C4BA] dark:border-[#39424E] p-6">
-                    <p className="font-mono text-xs text-[#141619] dark:text-[#F5F5F3] mb-2">
-                      FORMAT ZALECANY: 1600 × 1000 px (JPG / WEBP)
-                    </p>
-                    <p className="text-xs text-[#4B5563] dark:text-[#B4BCC6]">
-                      Miejsce przygotowane na autentyczną fotografię brygady i nadzoru technicznego Resitop Polska na obiekcie. Podmiana jednym polem <code className="font-mono">photoUrl</code> w <code className="font-mono">src/data/teamAndTestimonials.ts</code>.
-                    </p>
-                  </div>
-                  <div className="font-mono text-[11px] text-[#4B5563] dark:text-[#B4BCC6]">
-                    ALT: {TEAM_PHOTO_SLOT.photoAlt}
-                  </div>
+                <div className="h-full min-h-[280px] p-6 sm:p-8 blueprint-grid flex flex-col justify-center bg-[#FFFFFF] dark:bg-[#0E1114]">
+                  <ClientNoteCard
+                    title="Zdjęcie zespołu wykonawczego na korcie"
+                    whatWeAdd="W tym miejscu wyświetlimy autentyczną fotografię brygady wykonawczej lub kadry technicznej Resitop Polska bezpośrednio na gotowym korcie, budującą zaufanie inwestorów."
+                    whatWeNeed="1–2 poziome zdjęcia zespołu na obiekcie w świetle dziennym (w pełnej rozdzielczości prosto z telefonu lub aparatu, bez nakładek tekstowych)."
+                  />
                 </div>
               )}
             </div>
@@ -533,6 +534,13 @@ export default function HomePage() {
               </blockquote>
             ))}
           </div>
+
+          <ClientNoteCard
+            className="mt-6"
+            title="Autoryzowane opinie właścicieli klubów i inwestorów"
+            whatWeAdd="Obecne wypowiedzi pełnią rolę makiety struktury. Po wdrożeniu wstawimy tu zweryfikowane referencje od realnych klubów, OSiR-ów i inwestorów prywatnych (opcjonalnie ze skanem listu referencyjnego lub logotypem klubu)."
+            whatWeNeed="3–4 krótkie, autoryzowane opinie (imię i nazwisko lub inicjały, stanowisko, nazwa obiektu/miasto oraz 2–3 zdania o współpracy)."
+          />
         </div>
       </section>
 

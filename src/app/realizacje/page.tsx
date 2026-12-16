@@ -5,6 +5,7 @@ import { RENOVATION_COMPARISON, VIDEO_SLOTS } from "@/data/caseStudies";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CaseStudiesGallery } from "@/components/realizacje/CaseStudiesGallery";
 import { BeforeAfterSlider } from "@/components/interactive/BeforeAfterSlider";
+import { ClientNoteCard } from "@/components/ui/ClientNoteCard";
 
 export const metadata: Metadata = {
   title: "Realizacje i Case Studies",
@@ -57,7 +58,7 @@ export default function RealizacjePage() {
 
           <div>
             <h3 className="font-mono text-xs uppercase tracking-widest text-[#123C69] dark:text-[#4A90D9] mb-4">
-              SLOTY NA KRÓTKIE MATERIAŁY WIDEO Z BUDOWY
+              MATERIAŁY WIDEO Z BUDOWY
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {VIDEO_SLOTS.map((slot) => (
@@ -83,7 +84,7 @@ export default function RealizacjePage() {
                       />
                       <div className="absolute inset-0 bg-[#141619]/60 flex flex-col items-start justify-end p-4 text-white">
                         <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-white mb-1.5">
-                          SLOT WIDEO MP4 / {slot.durationLabel}
+                          MATERIAŁ WIDEO / {slot.durationLabel}
                         </span>
                         <span className="text-xs font-semibold">{slot.location}</span>
                       </div>
@@ -100,6 +101,13 @@ export default function RealizacjePage() {
                 </div>
               ))}
             </div>
+
+            <ClientNoteCard
+              className="mt-6"
+              title="Uzupełnienie katalogu o oryginalne zdjęcia i wideo z budów"
+              whatWeAdd="Wszystkie realizacje na tej podstronie możemy uzupełnić o rozbudowane galerie zdjęć, dokładne powierzchnie oraz krótkie nagrania wideo pokazujące pracę brygady."
+              whatWeNeed="Paczka zdjęć z wybranych obiektów (po 3–5 kadrów na obiekt), para zdjęć Przed/Po oraz krótkie klipy wideo (20–60 s) z aplikacji warstw lub montażu."
+            />
           </div>
 
           <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E0DA] dark:border-[#262C34]">

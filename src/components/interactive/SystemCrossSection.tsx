@@ -5,6 +5,7 @@ import { Award, CheckCircle2, Printer } from "lucide-react";
 import { SYSTEM_VARIANTS, SystemVariantId } from "@/data/systems";
 import { COMPANY } from "@/data/company";
 import { trackEvent } from "@/components/analytics/GoogleAnalytics";
+import { ClientNoteCard } from "@/components/ui/ClientNoteCard";
 
 const VARIANT_ORDER: SystemVariantId[] = ["komfort-4mm", "standard-itf", "renowacyjny"];
 
@@ -250,7 +251,8 @@ export function SystemCrossSection() {
                     <g
                       key={layer.id}
                       onClick={() => setActiveLayerId(layer.id)}
-                      className="cursor-pointer"
+                      className="cursor-pointer outline-none focus:outline-none focus-visible:outline-none"
+                      style={{ outline: "none" }}
                       role="button"
                       tabIndex={0}
                       aria-label={`Warstwa ${layer.order}: ${layer.name}`}
@@ -444,6 +446,13 @@ export function SystemCrossSection() {
             </div>
           </div>
         </div>
+
+        <ClientNoteCard
+          className="mt-6"
+          title="Dokumentacja PDF i karty techniczne przy przekroju warstw"
+          whatWeAdd="Obok przycisku drukowania karty przekroju podepniemy pliki PDF do bezpośredniego pobrania przez architektów i inwestorów: oficjalny Certyfikat ITF dla systemu Resitop Hard Standard oraz karty techniczne materiałów (Resurfacer, Premix, mata gumowa 4 mm)."
+          whatWeNeed="Skan lub PDF aktualnego certyfikatu ITF, karty katalogowe lub atesty materiałów oraz ewentualną korektę normatywnych zużyć w kg/m2, jeśli dla którejś warstwy stosują Państwo inne wartości."
+        />
       </div>
 
       {/* DEDYKOWANA KARTA PRZETARGOWA A4 (WIDOCZNA WYŁĄCZNIE W DRUKU) */}

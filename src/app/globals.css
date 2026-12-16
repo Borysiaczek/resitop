@@ -67,6 +67,12 @@ body {
   outline-offset: 2px;
 }
 
+/* Brak prostokątnej ramki focusa na klikalnych grupach SVG przekroju */
+svg g:focus,
+svg g:focus-visible {
+  outline: none;
+}
+
 /* Siatka konstrukcyjna tła technicznego (wzór SVG bez gradientów) */
 .blueprint-grid {
   background-size: 32px 32px;

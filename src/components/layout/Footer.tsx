@@ -11,12 +11,21 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
           {/* Kolumna 1: Dane rejestrowe */}
           <div className="md:col-span-5 space-y-4">
-            <div className="font-mono text-xs uppercase tracking-widest text-[#123C69] dark:text-[#4A90D9]">
-              Dokumentacja i dane rejestrowe
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/resitop-logo.jpg"
+                alt="Logo Resitop Polska"
+                className="w-11 h-11 rounded-full object-cover shrink-0 border border-[#E2E0DA] dark:border-[#262C34]"
+              />
+              <div>
+                <div className="font-mono text-xs uppercase tracking-widest text-[#123C69] dark:text-[#4A90D9]">
+                  Dokumentacja i dane rejestrowe
+                </div>
+                <h2 className="text-xl font-bold text-[#141619] dark:text-[#F5F5F3]">
+                  {COMPANY.name}
+                </h2>
+              </div>
             </div>
-            <h2 className="text-xl font-bold text-[#141619] dark:text-[#F5F5F3]">
-              {COMPANY.name}
-            </h2>
             <p className="text-sm text-[#4B5563] dark:text-[#B4BCC6] max-w-md">
               {COMPANY.role}. Kompleksowe wykonawstwo od podbudowy i nawierzchni akrylowych po hale łukowe, klatki padlowe i serwis.
             </p>
