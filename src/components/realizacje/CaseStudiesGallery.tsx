@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CASE_STUDIES } from "@/data/caseStudies";
+import { CASE_STUDIES, CaseStudy } from "@/data/caseStudies";
 
 const FILTERS = [
   { id: "all", label: "Wszystkie obiekty" },
@@ -13,11 +13,11 @@ const FILTERS = [
 
 type FilterId = (typeof FILTERS)[number]["id"];
 
-export function CaseStudiesGallery() {
+export function CaseStudiesGallery({ caseStudies = CASE_STUDIES }: { caseStudies?: CaseStudy[] }) {
   const [filter, setFilter] = useState<FilterId>("all");
 
   const items =
-    filter === "all" ? CASE_STUDIES : CASE_STUDIES.filter((cs) => cs.category === filter);
+    filter === "all" ? caseStudies : caseStudies.filter((cs) => cs.category === filter);
 
   return (
     <div>

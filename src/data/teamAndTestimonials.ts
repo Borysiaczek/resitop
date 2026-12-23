@@ -21,19 +21,18 @@ export const TEAM_PHOTO_SLOT: TeamSlotConfig = {
   photoUrl: null,
   photoAlt:
     "Brygada wykonawcza Resitop Polska podczas odbioru technicznego nawierzchni kortu tenisowego",
-  captionTitle: "Zespół wykonawczy i nadzór inżynieryjny Resitop Polska",
+  captionTitle: "Własne brygady i nadzór techniczny Resitop Polska",
   captionText:
-    "Prace wykonujemy wyłącznie własnymi, wyspecjalizowanymi brygadami bez podzlecania kluczowych warstw akrylowych przypadkowym podwykonawcom. Nadzór nad geometrią spadków, wilgotnością płyty i aplikacją żywic sprawują technolodzy z doświadczeniem na obiektach turniejowych.",
+    "Pracujemy wyłącznie własnymi ekipami, bez podzlecania kluczowych warstw akrylowych. Geometrię spadków, wilgotność płyty i aplikację żywic nadzorują nasi technolodzy.",
   metadata: [
-    { label: "Baza operacyjna", value: "Rzeszów / obsługa całej Polski" },
-    { label: "Sprzęt aplikacyjny", value: "Szlifierki diamentowe, myjki 250 bar, mierniki CM" },
-    { label: "Zasięg działania", value: "Cała Polska (korty zewnętrzne i hale)" },
+    { label: "Baza operacyjna", value: "Rzeszów / cała Polska" },
+    { label: "Sprzęt", value: "Szlifierki diamentowe, myjki 250 bar, mierniki CM" },
+    { label: "Zasięg", value: "Cała Polska (korty zewnętrzne i hale)" },
   ],
 };
 
 /**
  * OPINIE WŁAŚCICIELI KLUBÓW I INWESTORÓW
- * Możesz bezpośrednio edytować poniższe wpisy po uzyskaniu pisemnych autoryzacji.
  */
 export const TESTIMONIALS: Testimonial[] = [
   {
@@ -42,38 +41,38 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Właściciel obiektu",
     facility: "Klub tenisowy",
     location: "Raszyn",
-    system: "Resitop Hard Komfort (Mata 4 mm)",
+    system: "Resitop Hard Komfort (mata 4 mm)",
     quote:
-      "Zależało nam na równej nawierzchni o odczuwalnej amortyzacji dla juniorów trenujących po kilka godzin dziennie. Prace na trzech kortach zamknęły się w ustalonym terminie, a odbiór z laserową kontrolą równości przebiegł bez uwag.",
+      "Szukaliśmy równej nawierzchni z dobrą amortyzacją dla juniorów. Trzy korty oddano dokładnie w terminie, a odbiór laserowy przeszedł bez jednej uwagi.",
   },
   {
     id: "op-tarnowo",
     author: "Tomasz Zieliński",
-    role: "Inwestor prywatny / Dyrektor sportowy",
+    role: "Inwestor / dyrektor sportowy",
     facility: "Obiekt halowy",
     location: "Tarnowo Podgórne",
     system: "Hala łukowa + Resitop Hard Standard (ITF)",
     quote:
-      "Kompleksowe prowadzenie inwestycji od wytycznych pod płytę betonową, przez konstrukcję hali z drewna klejonego, po certyfikowany system turniejowy. Konkretny kontakt techniczny na każdym etapie budowy.",
+      "Jeden wykonawca od wytycznych pod płytę, przez halę z drewna BSH, po certyfikowaną nawierzchnię. Konkretny kontakt i szybkie decyzje na budowie.",
   },
   {
     id: "op-podkowa",
     author: "Anna Szymańska",
     role: "Zarządca obiektu",
-    facility: "Ośrodek kortów zewnętrznych",
+    facility: "Korty zewnętrzne",
     location: "Podkowa Leśna",
     system: "Resitop Hard Renowacja",
     quote:
-      "Po 12 latach na starym korcie pojawiały się spękania i woda stała przy linii końcowej. W pięć dni roboczych wyrównano niecki, zabezpieczono rysy i zmieniono kolor na granat z zielonym wybiegiem.",
+      "Stary kort po 12 latach miał pęknięcia i kałuże przy linii końcowej. W pięć dni wyrównano płyty, zamknięto rysy i kort wygląda jak nowy.",
   },
   {
     id: "op-materialy",
     author: "Piotr Mazur",
     role: "Kierownik techniczny",
-    facility: "OSiR / Dział utrzymania obiektów",
+    facility: "OSiR",
     location: "Rzeszów",
-    system: "Materiały i wyposażenie (0 zł min. logistycznego)",
+    system: "Materiały i wyposażenie (0 zł min.)",
     quote:
-      "Możliwość zamówienia dokładnej ilości farby do linii oraz pojedynczych kompletów słupków i siatek bez narzuconego minimum logistycznego bardzo ułatwia bieżące utrzymanie kortów miejskich.",
+      "Brak minimum logistycznego bardzo ułatwia sezonowe utrzymanie kortów — zamawiamy dokładnie tyle farby, siatek czy słupków, ile akurat potrzeba.",
   },
 ];

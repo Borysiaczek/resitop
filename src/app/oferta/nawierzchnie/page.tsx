@@ -6,6 +6,7 @@ import { getServiceBySlug } from "@/data/services";
 import { ADDITIONAL_SURFACES } from "@/data/systems";
 import { OfferSubpageTemplate } from "@/components/oferta/OfferSubpageTemplate";
 import { SystemCrossSection } from "@/components/interactive/SystemCrossSection";
+import { getCachedSiteContent } from "@/lib/cms";
 
 const pillar = getServiceBySlug("nawierzchnie");
 
@@ -14,15 +15,16 @@ export const metadata: Metadata = {
   description: pillar?.seoDescription,
 };
 
-export default function NawierzchniePage() {
+export default async function NawierzchniePage() {
   if (!pillar) notFound();
+  const content = await getCachedSiteContent();
 
   return (
     <OfferSubpageTemplate
       pillar={pillar}
       hasOfficialItfBadge={true}
-      formDefaultType="Nawierzchnia akrylowa Resitop Hard"
-      heroImage="/images/hero-court.jpg"
+      formDefaultType="Resitop Hard Standard (ITF Cat. 3)"
+      heroImage={content.photos.offerImages.nawierzchnie}
       heroImageAlt="Kort tenisowy z nawierzchnią akrylową Resitop Hard"
       extraContent={
         <>

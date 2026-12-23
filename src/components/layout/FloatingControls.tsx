@@ -2,13 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUp, MessageSquare, Phone, StickyNote } from "lucide-react";
+import { ArrowUp, MessageSquare, Phone } from "lucide-react";
 import { COMPANY } from "@/data/company";
-import { useQuoteConfig } from "@/components/context/QuoteConfigContext";
 
 export function FloatingControls() {
   const [showTop, setShowTop] = useState(false);
-  const { showClientNotes, toggleClientNotes } = useQuoteConfig();
 
   useEffect(() => {
     const onScroll = () => {
@@ -38,21 +36,6 @@ export function FloatingControls() {
             <span>Do góry</span>
           </button>
         )}
-
-        <button
-          type="button"
-          onClick={toggleClientNotes}
-          aria-pressed={showClientNotes}
-          title="Przełącz widoczność karteczek z propozycjami dla klienta"
-          className={`inline-flex items-center gap-1.5 px-3 py-2 border font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
-            showClientNotes
-              ? "bg-[#FBF8EE] dark:bg-[#1B1912] border-[#C89F65] dark:border-[#6B562B] text-[#141619] dark:text-[#F5F5F3] hover:border-[#B84A27]"
-              : "bg-[#FFFFFF] dark:bg-[#0E1114] border-[#E2E0DA] dark:border-[#262C34] text-[#4B5563] dark:text-[#B4BCC6] hover:border-[#141619] dark:hover:border-[#F5F5F3]"
-          }`}
-        >
-          <StickyNote className="w-3.5 h-3.5 text-[#B84A27] dark:text-[#D8623B]" aria-hidden="true" />
-          <span>Notatki dla klienta: {showClientNotes ? "WŁ" : "WYŁ"}</span>
-        </button>
 
         {/* Dyskretny przycisk kontaktu na desktopie */}
         <Link

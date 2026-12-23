@@ -13,7 +13,6 @@ interface QuoteSummary {
   phone?: string;
   location?: string;
   investmentType?: string;
-  substrate?: string;
   quantity?: string;
   ralCodes?: string;
 }

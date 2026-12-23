@@ -137,16 +137,22 @@ export function Header() {
             </div>
 
             <Link
-              href="/#przekroj-systemu"
+              href="/#kalkulator"
               className="px-3 py-2 text-sm font-medium text-[#141619] dark:text-[#F5F5F3] hover:text-[#123C69] dark:hover:text-[#4A90D9] transition-colors"
             >
-              Przekrój systemu
+              Kalkulator
             </Link>
             <Link
               href="/#konfigurator-ral"
               className="px-3 py-2 text-sm font-medium text-[#141619] dark:text-[#F5F5F3] hover:text-[#123C69] dark:hover:text-[#4A90D9] transition-colors"
             >
               Kolory RAL
+            </Link>
+            <Link
+              href="/#faq"
+              className="px-3 py-2 text-sm font-medium text-[#141619] dark:text-[#F5F5F3] hover:text-[#123C69] dark:hover:text-[#4A90D9] transition-colors"
+            >
+              FAQ
             </Link>
             <Link
               href="/realizacje"
@@ -241,16 +247,22 @@ export function Header() {
 
               <div className="grid grid-cols-2 gap-2">
                 <Link
-                  href="/#przekroj-systemu"
+                  href="/#kalkulator"
                   className="px-3 py-2.5 border border-[#E2E0DA] dark:border-[#262C34] text-sm font-medium text-[#141619] dark:text-[#F5F5F3]"
                 >
-                  Przekrój systemu
+                  Kalkulator m²
                 </Link>
                 <Link
                   href="/#konfigurator-ral"
                   className="px-3 py-2.5 border border-[#E2E0DA] dark:border-[#262C34] text-sm font-medium text-[#141619] dark:text-[#F5F5F3]"
                 >
                   Kolory RAL
+                </Link>
+                <Link
+                  href="/#faq"
+                  className="px-3 py-2.5 border border-[#E2E0DA] dark:border-[#262C34] text-sm font-medium text-[#141619] dark:text-[#F5F5F3]"
+                >
+                  FAQ
                 </Link>
                 <Link
                   href="/realizacje"
@@ -260,9 +272,9 @@ export function Header() {
                 </Link>
                 <Link
                   href="/#wycena"
-                  className="px-3 py-2.5 border border-[#E2E0DA] dark:border-[#262C34] text-sm font-medium text-[#141619] dark:text-[#F5F5F3]"
+                  className="col-span-2 px-3 py-2.5 border border-[#123C69] bg-[#123C69] text-white text-sm font-medium text-center"
                 >
-                  Kontakt i mapa
+                  Kontakt i wycena
                 </Link>
               </div>
 

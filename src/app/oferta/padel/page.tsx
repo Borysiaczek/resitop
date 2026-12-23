@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getServiceBySlug } from "@/data/services";
 import { OfferSubpageTemplate } from "@/components/oferta/OfferSubpageTemplate";
+import { getCachedSiteContent } from "@/lib/cms";
 
 const pillar = getServiceBySlug("padel");
 
@@ -10,14 +11,15 @@ export const metadata: Metadata = {
   description: pillar?.seoDescription,
 };
 
-export default function PadelPage() {
+export default async function PadelPage() {
   if (!pillar) notFound();
+  const content = await getCachedSiteContent();
 
   return (
     <OfferSubpageTemplate
       pillar={pillar}
-      formDefaultType="Klatki i boiska do padla"
-      heroImage="/images/case-padel.jpg"
+      formDefaultType="Kort do padla (klatka + trawa)"
+      heroImage={content.photos.offerImages.padel}
       heroImageAlt="Nowoczesna klatka do padla ze stali ocynkowanej i szkła hartowanego"
       extraContent={
         <section className="no-print border-b border-[#E2E0DA] dark:border-[#262C34]">

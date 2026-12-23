@@ -1,0 +1,240 @@
+{
+  "photos": {
+    "heroSlides": [
+      {
+        "id": "hero-korty",
+        "image": "/images/hero-court.jpg",
+        "imageAlt": "Kort tenisowy z nawierzchnią akrylową Resitop Hard: granatowe pole gry, zielony wybieg i białe linie turniejowe",
+        "kicker": "RESITOP POLSKA / OD 2016 R.",
+        "title": "KORTY TENISOWE",
+        "subtitle": "Certyfikowane nawierzchnie akrylowe Resitop Hard wykonywane pod klucz.",
+        "badge": "Certyfikat ITF Cat. 3",
+        "ctaLabel": "Wyceń kort",
+        "ctaHref": "#kalkulator"
+      },
+      {
+        "id": "hero-padel",
+        "image": "/images/case-padel.jpg",
+        "imageAlt": "Zewnętrzne klatki do padla ze stalową konstrukcją w kolorze antracytowym RAL 7016 i szkłem hartowanym",
+        "kicker": "PADEL / KONSTRUKCJE STALOWE",
+        "title": "KLATKI DO PADLA",
+        "subtitle": "Stal ocynkowana, szkło hartowane 10–12 mm, trawa teksturowana i LED.",
+        "badge": "Standard FIP 20 × 10 m",
+        "ctaLabel": "Zobacz ofertę",
+        "ctaHref": "#oferta"
+      },
+      {
+        "id": "hero-hale",
+        "image": "/images/case-hall.jpg",
+        "imageAlt": "Wnętrze dwukortowej hali łukowej z dźwigarami z drewna klejonego BSH i kortami akrylowymi",
+        "kicker": "HALE ŁUKOWE BSH",
+        "title": "OBIEKTY CAŁOROCZNE",
+        "subtitle": "Hale łukowe na 1–4 korty tenisowe lub padlowe z podwójną membraną PVC.",
+        "badge": "Drewno BSH / Stal S355",
+        "ctaLabel": "Zamów wycenę",
+        "ctaHref": "#wycena"
+      }
+    ],
+    "renovationBeforeImage": "/images/renovation-before.jpg",
+    "renovationAfterImage": "/images/renovation-after.jpg",
+    "teamPhotoUrl": "",
+    "offerImages": {
+      "nawierzchnie": "/images/hero-court.jpg",
+      "padel": "/images/case-padel.jpg",
+      "haleLukowe": "/images/case-hall.jpg",
+      "renowacje": "/images/renovation-after.jpg",
+      "materialy": "/images/case-raszyn.jpg"
+    }
+  },
+  "pricing": {
+    "basePricePerM2": 240,
+    "standardCourtAreaM2": 670,
+    "headlineDurationText": "5–10 dni roboczych na 1 korcie",
+    "maxDaysPerCourt": 10,
+    "systems": [
+      {
+        "id": "resitop-hard-standard",
+        "name": "Resitop Hard Standard (ITF Cat. 3)",
+        "shortLabel": "Hard Standard",
+        "pricePerM2": 240,
+        "defaultAreaM2": 670,
+        "daysMinPerCourt": 5,
+        "daysMaxPerCourt": 7,
+        "note": "System turniejowy z oficjalnym certyfikatem ITF Category 3."
+      },
+      {
+        "id": "resitop-hard-komfort",
+        "name": "Resitop Hard Komfort (mata 4 mm)",
+        "shortLabel": "Komfort 4 mm",
+        "pricePerM2": 310,
+        "defaultAreaM2": 670,
+        "daysMinPerCourt": 8,
+        "daysMaxPerCourt": 10,
+        "note": "Amortyzowana mata gumowa 4 mm chroniąca stawy."
+      },
+      {
+        "id": "renowacja-kortu",
+        "name": "Renowacja kortu (Resitop Hard)",
+        "shortLabel": "Renowacja",
+        "pricePerM2": 145,
+        "defaultAreaM2": 670,
+        "daysMinPerCourt": 4,
+        "daysMaxPerCourt": 6,
+        "note": "Mycie 250 bar, naprawa rys, nowe powłoki RAL i linie."
+      },
+      {
+        "id": "kort-padel",
+        "name": "Kort do padla (klatka + trawa)",
+        "shortLabel": "Padel 20×10 m",
+        "pricePerM2": 950,
+        "defaultAreaM2": 200,
+        "daysMinPerCourt": 7,
+        "daysMaxPerCourt": 10,
+        "note": "Stal ocynkowana, szkło hartowane, oświetlenie LED i trawa."
+      }
+    ]
+  },
+  "caseStudies": [
+    {
+      "id": "ace-tennis-raszyn",
+      "clubName": "Ace Tennis Raszyn",
+      "location": "Raszyn, woj. mazowieckie",
+      "year": "2025",
+      "category": "nawierzchnie",
+      "categoryLabel": "Korty halowe",
+      "systemUsed": "Resitop Hard Komfort (mata 4 mm)",
+      "hasItfCertificate": false,
+      "ralColors": "Pole: RAL 5015 | Wybieg: RAL 5013 | Linie: RAL 9016",
+      "scope": "Trzy korty halowe z amortyzującą matą 4 mm, kompletem teł kortowych i słupkami turniejowymi.",
+      "technicalNote": "Zacierana płyta betonowa, grunt epoksydowy, mata 4 mm na kleju PU oraz 4 warstwy akrylowe.",
+      "area": "2 010 m² (3 korty)",
+      "duration": "14 dni roboczych łącznie",
+      "image": "/images/case-raszyn.jpg",
+      "imageAlt": "Halowy kort tenisowy w klubie Ace Tennis Raszyn z nawierzchnią Resitop Hard w kolorach Melbourne Blue i ciemnogranatowymi tłami"
+    },
+    {
+      "id": "warszawa-padel-club",
+      "clubName": "Ośrodek Sportowy Mokotów",
+      "location": "Warszawa, woj. mazowieckie",
+      "year": "2026",
+      "category": "padel",
+      "categoryLabel": "Klatki do padla",
+      "systemUsed": "Klatka Padel Panoramic + trawa teksturowana",
+      "hasItfCertificate": false,
+      "ralColors": "Konstrukcja: RAL 7016 | Nawierzchnia: Niebieski Padel",
+      "scope": "Montaż dwóch klatek padlowych na płycie żelbetowej: szkło hartowane 12 mm, słupy LED 300 lux i zasyp kwarcowy.",
+      "technicalNote": "Kotwienie chemiczne do wieńca żelbetowego, ocynk ogniowy i lakier proszkowy.",
+      "area": "400 m² (2 klatki 20 × 10 m)",
+      "duration": "9 dni roboczych",
+      "image": "/images/case-padel.jpg",
+      "imageAlt": "Zewnętrzne klatki do padla w Warszawie ze stalową konstrukcją w kolorze antracytowym RAL 7016, szkłem hartowanym i niebieską trawą"
+    },
+    {
+      "id": "tarnowo-podgorne",
+      "clubName": "Centrum Tenisowe Tarnowo Podgórne",
+      "location": "Tarnowo Podgórne, woj. wielkopolskie",
+      "year": "2025",
+      "category": "hale",
+      "categoryLabel": "Hala łukowa + korty",
+      "systemUsed": "Hala łukowa BSH + Resitop Hard Standard (ITF Cat. 3)",
+      "hasItfCertificate": true,
+      "ralColors": "Pole: RAL 5002 | Wybieg: RAL 6005 | Linie: RAL 9016",
+      "scope": "Dwukortowa hala łukowa z drewna BSH, podwójna membrana PVC, oświetlenie LED i certyfikowana nawierzchnia ITF.",
+      "technicalNote": "System z oficjalnym certyfikatem ITF Category 3 (Medium). Równość płyty poniżej 2 mm na łacie 3 m.",
+      "area": "1 340 m² (2 korty pod halą)",
+      "duration": "7 tygodni (hala + nawierzchnie)",
+      "image": "/images/case-hall.jpg",
+      "imageAlt": "Wnętrze dwukortowej hali łukowej w Tarnowie Podgórnym z dźwigarami z drewna klejonego BSH i kortami akrylowymi"
+    },
+    {
+      "id": "rzeszow-podwislocze",
+      "clubName": "Korty Miejskie Rzeszów",
+      "location": "Rzeszów, woj. podkarpackie",
+      "year": "2026",
+      "category": "nawierzchnie",
+      "categoryLabel": "Korty zewnętrzne",
+      "systemUsed": "Resitop Hard Standard (ITF Cat. 3)",
+      "hasItfCertificate": true,
+      "ralColors": "Pole: RAL 8004 (Ceglany Akryl) | Wybieg: RAL 6005 | Linie: RAL 9016",
+      "scope": "Dwa korty zewnętrzne w kolorze Ceglanego Akrylu z zielonym wybiegiem oraz słupkami i siatkami turniejowymi.",
+      "technicalNote": "Aplikacja na świeżym asfalcie AC 8 S po odgazowaniu. Pełna odporność na UV i mróz.",
+      "area": "1 340 m² (2 korty)",
+      "duration": "8 dni roboczych",
+      "image": "/images/case-terracotta.jpg",
+      "imageAlt": "Zewnętrzny kort akrylowy w Rzeszowie w kolorze ceglanej terakoty RAL 8004 z zielonym wybiegiem RAL 6005"
+    },
+    {
+      "id": "podkowa-lesna",
+      "clubName": "Klub Tenisowy Podkowa Leśna",
+      "location": "Podkowa Leśna, woj. mazowieckie",
+      "year": "2025",
+      "category": "renowacje",
+      "categoryLabel": "Renowacja kortu",
+      "systemUsed": "Resitop Hard Renowacja",
+      "hasItfCertificate": false,
+      "ralColors": "Pole: RAL 5013 | Wybieg: RAL 6005 | Linie: RAL 9016",
+      "scope": "Odnowienie 12-letniego kortu asfaltowego: mycie 250 bar, naprawa rys, wyrównanie zagłębień i nowe powłoki.",
+      "technicalNote": "Zmiana koloru na granat z zielonym wybiegiem i likwidacja 4 zastoisk wody przy linii końcowej.",
+      "area": "670 m² (1 kort)",
+      "duration": "5 dni roboczych",
+      "image": "/images/renovation-after.jpg",
+      "imageAlt": "Kort tenisowy w Podkowie Leśnej po renowacji systemem Resitop Hard z granatowym polem gry i zielonym wybiegiem"
+    },
+    {
+      "id": "goscino-hala",
+      "clubName": "Kompleks Sportowy Gościno",
+      "location": "Gościno, woj. zachodniopomorskie",
+      "year": "2024",
+      "category": "nawierzchnie",
+      "categoryLabel": "Obiekt wielofunkcyjny",
+      "systemUsed": "Resitop Hard Komfort (mata 4 mm)",
+      "hasItfCertificate": false,
+      "ralColors": "Pole: RAL 5013 | Wybieg: RAL 7016 | Linie: RAL 9016",
+      "scope": "Amortyzowana nawierzchnia akrylowa w obiekcie o intensywnym obłożeniu treningowym.",
+      "technicalNote": "Mata gumowa 4 mm klejona systemem PU, wykonanie zgodne z wytycznymi ITF i normą EN 14836.",
+      "area": "670 m² (1 kort)",
+      "duration": "8 dni roboczych",
+      "image": "/images/hero-court.jpg",
+      "imageAlt": "Kort tenisowy w Gościnie wykonany w systemie Resitop Hard Komfort z granatowym polem gry"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "op-raszyn",
+      "author": "Marek Kowalczyk",
+      "role": "Właściciel obiektu",
+      "facility": "Klub tenisowy",
+      "location": "Raszyn",
+      "system": "Resitop Hard Komfort (mata 4 mm)",
+      "quote": "Szukaliśmy równej nawierzchni z dobrą amortyzacją dla juniorów. Trzy korty oddano dokładnie w terminie, a odbiór laserowy przeszedł bez jednej uwagi."
+    },
+    {
+      "id": "op-tarnowo",
+      "author": "Tomasz Zieliński",
+      "role": "Inwestor / dyrektor sportowy",
+      "facility": "Obiekt halowy",
+      "location": "Tarnowo Podgórne",
+      "system": "Hala łukowa + Resitop Hard Standard (ITF)",
+      "quote": "Jeden wykonawca od wytycznych pod płytę, przez halę z drewna BSH, po certyfikowaną nawierzchnię. Konkretny kontakt i szybkie decyzje na budowie."
+    },
+    {
+      "id": "op-podkowa",
+      "author": "Anna Szymańska",
+      "role": "Zarządca obiektu",
+      "facility": "Korty zewnętrzne",
+      "location": "Podkowa Leśna",
+      "system": "Resitop Hard Renowacja",
+      "quote": "Stary kort po 12 latach miał pęknięcia i kałuże przy linii końcowej. W pięć dni wyrównano płyty, zamknięto rysy i kort wygląda jak nowy."
+    },
+    {
+      "id": "op-materialy",
+      "author": "Piotr Mazur",
+      "role": "Kierownik techniczny",
+      "facility": "OSiR",
+      "location": "Rzeszów",
+      "system": "Materiały i wyposażenie (0 zł min.)",
+      "quote": "Brak minimum logistycznego bardzo ułatwia sezonowe utrzymanie kortów — zamawiamy dokładnie tyle farby, siatek czy słupków, ile akurat potrzeba."
+    }
+  ],
+  "updatedAt": "2026-03-15T12:00:00.000Z"
+}

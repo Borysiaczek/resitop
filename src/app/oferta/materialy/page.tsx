@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getServiceBySlug } from "@/data/services";
 import { OfferSubpageTemplate } from "@/components/oferta/OfferSubpageTemplate";
+import { getCachedSiteContent } from "@/lib/cms";
 
 const pillar = getServiceBySlug("materialy");
 
@@ -49,13 +50,16 @@ const MATERIALS_CATALOG = [
   },
 ];
 
-export default function MaterialyPage() {
+export default async function MaterialyPage() {
   if (!pillar) notFound();
+  const content = await getCachedSiteContent();
 
   return (
     <OfferSubpageTemplate
       pillar={pillar}
-      formDefaultType="Zakup materiałów i wyposażenia (0 zł min.)"
+      formDefaultType="Materiały i wyposażenie (0 zł min.)"
+      heroImage={content.photos.offerImages.materialy}
+      heroImageAlt="Materiały do nawierzchni akrylowych i wyposażenie kortów"
       extraContent={
         <section className="no-print border-b border-[#E2E0DA] dark:border-[#262C34]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">

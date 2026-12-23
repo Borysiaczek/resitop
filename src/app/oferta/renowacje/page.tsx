@@ -4,6 +4,7 @@ import { getServiceBySlug } from "@/data/services";
 import { RENOVATION_COMPARISON } from "@/data/caseStudies";
 import { OfferSubpageTemplate } from "@/components/oferta/OfferSubpageTemplate";
 import { BeforeAfterSlider } from "@/components/interactive/BeforeAfterSlider";
+import { getCachedSiteContent } from "@/lib/cms";
 
 const pillar = getServiceBySlug("renowacje");
 
@@ -12,14 +13,15 @@ export const metadata: Metadata = {
   description: pillar?.seoDescription,
 };
 
-export default function RenowacjePage() {
+export default async function RenowacjePage() {
   if (!pillar) notFound();
+  const content = await getCachedSiteContent();
 
   return (
     <OfferSubpageTemplate
       pillar={pillar}
-      formDefaultType="Renowacja, naprawa spękań i zmiana koloru"
-      heroImage="/images/renovation-after.jpg"
+      formDefaultType="Renowacja kortu (Resitop Hard)"
+      heroImage={content.photos.offerImages.renowacje}
       heroImageAlt="Kort tenisowy po renowacji systemem Resitop Hard"
       extraContent={
         <section className="no-print border-b border-[#E2E0DA] dark:border-[#262C34]">
@@ -28,9 +30,9 @@ export default function RenowacjePage() {
               PORÓWNANIE PRZED I PO RENOWACJI
             </h2>
             <BeforeAfterSlider
-              beforeImage={RENOVATION_COMPARISON.beforeImage}
+              beforeImage={content.photos.renovationBeforeImage}
               beforeAlt={RENOVATION_COMPARISON.beforeAlt}
-              afterImage={RENOVATION_COMPARISON.afterImage}
+              afterImage={content.photos.renovationAfterImage}
               afterAlt={RENOVATION_COMPARISON.afterAlt}
               location={RENOVATION_COMPARISON.location}
               system={RENOVATION_COMPARISON.system}

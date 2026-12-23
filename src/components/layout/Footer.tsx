@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { SERVICE_PILLARS } from "@/data/services";
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -123,10 +122,10 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/#przekroj-systemu"
+                  href="/#kalkulator"
                   className="text-[#141619] dark:text-[#F5F5F3] hover:text-[#123C69] dark:hover:text-[#4A90D9]"
                 >
-                  Interaktywny przekrój systemu
+                  Kalkulator wyceny kortu
                 </Link>
               </li>
               <li>
@@ -135,6 +134,14 @@ export function Footer() {
                   className="text-[#141619] dark:text-[#F5F5F3] hover:text-[#123C69] dark:hover:text-[#4A90D9]"
                 >
                   Konfigurator kolorów RAL
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#faq"
+                  className="text-[#141619] dark:text-[#F5F5F3] hover:text-[#123C69] dark:hover:text-[#4A90D9]"
+                >
+                  Najczęstsze pytania (FAQ)
                 </Link>
               </li>
               <li>
@@ -153,16 +160,13 @@ export function Footer() {
                   Polityka prywatności i cookies
                 </Link>
               </li>
-              <li className="pt-2">
-                <a
-                  href={COMPANY.maps.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#123C69] dark:text-[#4A90D9] hover:text-[#B84A27] dark:hover:text-[#D8623B]"
+              <li className="pt-2 border-t border-[#E2E0DA] dark:border-[#262C34]">
+                <Link
+                  href="/admin"
+                  className="font-mono text-xs uppercase tracking-wider text-[#4B5563] dark:text-[#B4BCC6] hover:text-[#123C69] dark:hover:text-[#4A90D9]"
                 >
-                  <span>Wyznacz trasę do Rzeszowa</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                  Panel administratora
+                </Link>
               </li>
             </ul>
           </div>

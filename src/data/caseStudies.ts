@@ -36,14 +36,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: "2025",
     category: "nawierzchnie",
     categoryLabel: "Korty halowe",
-    systemUsed: "Resitop Hard Komfort (Mata 4 mm)",
+    systemUsed: "Resitop Hard Komfort (mata 4 mm)",
     hasItfCertificate: false,
     ralColors: "Pole: RAL 5015 | Wybieg: RAL 5013 | Linie: RAL 9016",
     scope:
-      "Wykonanie nawierzchni akrylowych na matach amortyzujących 4 mm w obiekcie halowym oraz wyposażenie w tła kortowe i słupki turniejowe.",
+      "Trzy korty halowe z amortyzującą matą 4 mm, kompletem teł kortowych i słupkami turniejowymi.",
     technicalNote:
-      "Podbudowa betonowa zacierana mechanicznie, grunt epoksydowy przeciwwilgociowy, mata 4 mm klejona systemem PU oraz 4 warstwy akrylowe.",
-    area: "2 010 m2 (3 korty)",
+      "Zacierana płyta betonowa, grunt epoksydowy, mata 4 mm na kleju PU oraz 4 warstwy akrylowe.",
+    area: "2 010 m² (3 korty)",
     duration: "14 dni roboczych łącznie",
     image: "/images/case-raszyn.jpg",
     imageAlt:
@@ -60,10 +60,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     hasItfCertificate: false,
     ralColors: "Konstrukcja: RAL 7016 | Nawierzchnia: Niebieski Padel",
     scope:
-      "Dostawa i montaż dwóch klatek padlowych na płycie żelbetowej, szkło hartowane 12 mm, zintegrowane słupy LED 300 lux oraz zasyp kwarcowy.",
+      "Montaż dwóch klatek padlowych na płycie żelbetowej: szkło hartowane 12 mm, słupy LED 300 lux i zasyp kwarcowy.",
     technicalNote:
-      "Kotwienie chemiczne stóp słupów do wieńca żelbetowego, zabezpieczenie antykorozyjne ocynk ogniowy + lakier proszkowy.",
-    area: "400 m2 (2 klatki 20 × 10 m)",
+      "Kotwienie chemiczne do wieńca żelbetowego, ocynk ogniowy i lakier proszkowy.",
+    area: "400 m² (2 klatki 20 × 10 m)",
     duration: "9 dni roboczych",
     image: "/images/case-padel.jpg",
     imageAlt:
@@ -80,10 +80,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     hasItfCertificate: true,
     ralColors: "Pole: RAL 5002 | Wybieg: RAL 6005 | Linie: RAL 9016",
     scope:
-      "Budowa dwukortowej hali łukowej z drewna klejonego BSH, podwójna membrana PVC, oświetlenie liniowe LED oraz aplikacja flagowego systemu z certyfikatem ITF.",
+      "Dwukortowa hala łukowa z drewna BSH, podwójna membrana PVC, oświetlenie LED i certyfikowana nawierzchnia ITF.",
     technicalNote:
-      "Jedyny wariant z oficjalnym certyfikatem ITF Category 3 (Medium). Równość płyty poniżej 2 mm na łacie 3 m.",
-    area: "1 340 m2 (2 korty pod halą)",
+      "System z oficjalnym certyfikatem ITF Category 3 (Medium). Równość płyty poniżej 2 mm na łacie 3 m.",
+    area: "1 340 m² (2 korty pod halą)",
     duration: "7 tygodni (hala + nawierzchnie)",
     image: "/images/case-hall.jpg",
     imageAlt:
@@ -100,10 +100,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     hasItfCertificate: true,
     ralColors: "Pole: RAL 8004 (Ceglany Akryl) | Wybieg: RAL 6005 | Linie: RAL 9016",
     scope:
-      "Wykonanie zewnętrznych kortów twardych w kolorystyce Ceglanego Akrylu z zielonym wybiegiem oraz dostawa słupków i siatek turniejowych.",
+      "Dwa korty zewnętrzne w kolorze Ceglanego Akrylu z zielonym wybiegiem oraz słupkami i siatkami turniejowymi.",
     technicalNote:
-      "Aplikacja na świeżej płycie asfaltowej AC 8 S po okresie odgazowania. Odporność powłoki na promieniowanie UV i cykle mrozowe.",
-    area: "1 340 m2 (2 korty)",
+      "Aplikacja na świeżym asfalcie AC 8 S po odgazowaniu. Pełna odporność na UV i mróz.",
+    area: "1 340 m² (2 korty)",
     duration: "8 dni roboczych",
     image: "/images/case-terracotta.jpg",
     imageAlt:
@@ -115,15 +115,15 @@ export const CASE_STUDIES: CaseStudy[] = [
     location: "Podkowa Leśna, woj. mazowieckie",
     year: "2025",
     category: "renowacje",
-    categoryLabel: "Renowacja i naprawa",
+    categoryLabel: "Renowacja kortu",
     systemUsed: "Resitop Hard Renowacja",
     hasItfCertificate: false,
     ralColors: "Pole: RAL 5013 | Wybieg: RAL 6005 | Linie: RAL 9016",
     scope:
-      "Kompleksowa regeneracja 12-letniego kortu asfaltowego: mycie 250 bar, frezowanie i mostkowanie rys termicznych, niwelacja niecek oraz nowe powłoki.",
+      "Odnowienie 12-letniego kortu asfaltowego: mycie 250 bar, naprawa rys, wyrównanie zagłębień i nowe powłoki.",
     technicalNote:
-      "Zmiana koloru z wyblakłej zieleni na granat/zieleń. Usunięto 4 zastoiska wodne w strefie linii końcowej.",
-    area: "670 m2 (1 kort)",
+      "Zmiana koloru na granat z zielonym wybiegiem i likwidacja 4 zastoisk wody przy linii końcowej.",
+    area: "670 m² (1 kort)",
     duration: "5 dni roboczych",
     image: "/images/renovation-after.jpg",
     imageAlt:
@@ -136,14 +136,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: "2024",
     category: "nawierzchnie",
     categoryLabel: "Obiekt wielofunkcyjny",
-    systemUsed: "Resitop Hard Komfort (Mata 4 mm)",
+    systemUsed: "Resitop Hard Komfort (mata 4 mm)",
     hasItfCertificate: false,
     ralColors: "Pole: RAL 5013 | Wybieg: RAL 7016 | Linie: RAL 9016",
     scope:
-      "Aplikacja nawierzchni akrylowej amortyzowanej w obiekcie sportowym o podwyższonej intensywności treningowej.",
+      "Amortyzowana nawierzchnia akrylowa w obiekcie o intensywnym obłożeniu treningowym.",
     technicalNote:
-      "System z matą gumową 4 mm klejoną PU, opracowany zgodnie z wytycznymi ITF i normą EN 14836.",
-    area: "670 m2 (1 kort)",
+      "Mata gumowa 4 mm klejona systemem PU, wykonanie zgodne z wytycznymi ITF i normą EN 14836.",
+    area: "670 m² (1 kort)",
     duration: "8 dni roboczych",
     image: "/images/hero-court.jpg",
     imageAlt:
@@ -152,7 +152,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 ];
 
 export const RENOVATION_COMPARISON = {
-  location: "Podkowa Leśna / Obiekt klubowy",
+  location: "Podkowa Leśna / obiekt klubowy",
   system: "Resitop Hard Renowacja (5 dni roboczych)",
   beforeImage: "/images/renovation-before.jpg",
   beforeAlt:
@@ -161,7 +161,7 @@ export const RENOVATION_COMPARISON = {
   afterAlt:
     "Stan nawierzchni po renowacji systemem Resitop: wypełnione spękania, jednolity granat i ostre białe linie",
   summary:
-    "Zakres prac obejmował mycie wysokociśnieniowe 250 bar, frezowanie rys, wypełnienie ubytków masą naprawczą oraz aplikację 2 warstw Resurfacer i 2 warstw Premix RAL.",
+    "Mycie 250 bar, naprawa spękań, wyrównanie zagłębień oraz 2 warstwy Resurfacer i 2 warstwy Premix RAL.",
 };
 
 /**
@@ -171,22 +171,22 @@ export const RENOVATION_COMPARISON = {
 export const VIDEO_SLOTS: VideoSlot[] = [
   {
     id: "vid-aplikacja-resurfacer",
-    title: "Aplikacja warstw Resurfacer i Premix raklem gumowym",
+    title: "Aplikacja warstw Resurfacer i Premix",
     location: "Ace Tennis Raszyn",
     durationLabel: "00:45",
     description:
-      "Dokumentacja procesu nakładania żywic akrylowych na matę gumową 4 mm oraz wyznaczania linii turniejowych.",
+      "Nakładanie żywic akrylowych na matę gumową 4 mm i malowanie linii turniejowych.",
     videoUrl: null,
     posterImage: "/images/case-raszyn.jpg",
     posterAlt: "Kadr z aplikacji nawierzchni akrylowej w Ace Tennis Raszyn",
   },
   {
     id: "vid-montaz-padel",
-    title: "Montaż konstrukcji stalowej i szkła hartowanego klatki padla",
+    title: "Montaż klatki do padla i szkła 12 mm",
     location: "Warszawa",
     durationLabel: "01:10",
     description:
-      "Skrót z montażu konstrukcji ocynkowanej RAL 7016, osadzania tafli szklanych 12 mm i szczotkowania trawy.",
+      "Konstrukcja stalowa RAL 7016, szkło hartowane i szczotkowanie trawy z zasypem.",
     videoUrl: null,
     posterImage: "/images/case-padel.jpg",
     posterAlt: "Kadr z budowy klatki do padla w Warszawie",

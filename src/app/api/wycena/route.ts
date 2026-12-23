@@ -27,7 +27,6 @@ export async function POST(request: Request) {
       phone,
       location,
       investmentType: body.investmentType,
-      substrate: body.substrate,
       quantity: body.quantity,
       ralCodes: body.ralCodes,
       utm: {

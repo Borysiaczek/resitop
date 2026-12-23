@@ -1,17 +1,179 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Lightbulb, Sun } from "lucide-react";
 import {
   COURT_PRESETS,
+  findRalColor,
+  RAL_CLASSIC_COLORS,
   RAL_INNER_COLORS,
   RAL_LINE_COLORS,
   RAL_OUTER_COLORS,
   RalColorOption,
+  searchRalColors,
 } from "@/data/ralColors";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { useQuoteConfig } from "@/components/context/QuoteConfigContext";
 import { trackEvent } from "@/components/analytics/GoogleAnalytics";
+
+type LightingMode = "daylight" | "led";
+
+interface ZoneInputProps {
+  id: string;
+  label: string;
+  activeColor: RalColorOption;
+  quickColors: RalColorOption[];
+  customValue: string;
+  onCustomChange: (val: string) => void;
+  onPickColor: (color: RalColorOption) => void;
+  placeholder: string;
+  lineStyle?: boolean;
+}
+
+function RalZoneControl({
+  id,
+  label,
+  activeColor,
+  quickColors,
+  customValue,
+  onCustomChange,
+  onPickColor,
+  placeholder,
+  lineStyle = false,
+}: ZoneInputProps) {
+  const [focused, setFocused] = useState(false);
+
+  const matched = customValue.trim() ? findRalColor(customValue) : null;
+  const suggestions = useMemo(
+    () => (customValue.trim() ? searchRalColors(customValue, 6) : []),
+    [customValue]
+  );
+  const showNotFound = customValue.trim().length >= 4 && !matched && suggestions.length === 0;
+
+  return (
+    <div className="p-4 sm:p-5 border border-[#E2E0DA] dark:border-[#262C34] bg-[#FFFFFF] dark:bg-[#0E1114] flex flex-col gap-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#141619] dark:text-[#F5F5F3]">
+          {label}
+        </span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#123C69] dark:text-[#4A90D9]">
+          <span
+            className="w-3 h-3 border border-[#141619]/30 dark:border-white/30 shrink-0"
+            style={{ backgroundColor: activeColor.hex }}
+          />
+          <span className="font-semibold">{activeColor.code}</span>
+        </span>
+      </div>
+
+      {/* Szybkie próbki */}
+      <div className="grid grid-cols-4 gap-1.5">
+        {quickColors.map((color) => {
+          const selected = activeColor.code === color.code;
+          return (
+            <button
+              key={color.code}
+              type="button"
+              onClick={() => onPickColor(color)}
+              title={`${color.code} ${color.name}`}
+              aria-label={`${label} ${color.code} ${color.name}`}
+              className={`p-1 border text-left transition-colors cursor-pointer ${
+                selected
+                  ? "border-[#141619] dark:border-[#F5F5F3] bg-[#F6F5F2] dark:bg-[#151A20]"
+                  : "border-[#E2E0DA] dark:border-[#262C34] hover:border-[#123C69]"
+              }`}
+            >
+              <div
+                className={`${lineStyle ? "h-5 border border-[#C8C4BA]" : "h-6"} w-full flex items-center justify-center mb-1`}
+                style={{ backgroundColor: color.hex }}
+              >
+                {selected && (
+                  <Check
+                    className={`w-3 h-3 ${color.isLightText ? "text-white" : "text-[#141619]"}`}
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+              <span className="block font-mono text-[10px] text-[#141619] dark:text-[#F5F5F3] leading-none">
+                {color.code.replace("RAL ", "")}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Własny kod RAL z działającym podglądem i autouzupełnianiem */}
+      <div className="relative">
+        <div className="flex items-center border border-[#E2E0DA] dark:border-[#262C34] bg-[#F6F5F2] dark:bg-[#151A20] focus-within:border-[#123C69] dark:focus-within:border-[#4A90D9]">
+          <span
+            className="w-8 h-9 shrink-0 border-r border-[#E2E0DA] dark:border-[#262C34]"
+            style={{ backgroundColor: matched ? matched.hex : activeColor.hex }}
+            aria-hidden="true"
+          />
+          <input
+            id={id}
+            type="text"
+            value={customValue}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setTimeout(() => setFocused(false), 150)}
+            onChange={(e) => onCustomChange(e.target.value)}
+            placeholder={placeholder}
+            aria-label={`Wpisz dowolny kod RAL (${label})`}
+            className="w-full px-3 py-2 font-mono text-xs bg-transparent text-[#141619] dark:text-[#F5F5F3] placeholder:text-[#6B7280] focus:outline-none"
+          />
+        </div>
+
+        {/* Autocomplete */}
+        {focused && suggestions.length > 0 && (
+          <ul
+            role="listbox"
+            className="absolute z-20 left-0 right-0 mt-1 border border-[#141619] dark:border-[#39424E] bg-[#FFFFFF] dark:bg-[#0E1114] max-h-48 overflow-y-auto divide-y divide-[#E2E0DA] dark:divide-[#262C34]"
+          >
+            {suggestions.map((opt) => (
+              <li key={opt.code}>
+                <button
+                  type="button"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    onPickColor(opt);
+                    setFocused(false);
+                  }}
+                  className="w-full px-3 py-2 flex items-center gap-2.5 text-left hover:bg-[#F6F5F2] dark:hover:bg-[#151A20] cursor-pointer"
+                >
+                  <span
+                    className="w-4 h-4 border border-[#141619]/25 shrink-0"
+                    style={{ backgroundColor: opt.hex }}
+                  />
+                  <span className="font-mono text-xs font-semibold text-[#141619] dark:text-[#F5F5F3]">
+                    {opt.code}
+                  </span>
+                  <span className="text-xs text-[#4B5563] dark:text-[#B4BCC6] truncate">
+                    {opt.name}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-1.5 min-h-[16px] text-[11px] font-mono">
+          {matched ? (
+            <span className="text-[#1B5E3A] dark:text-[#38A169]">
+              Aktywny: {matched.code} — {matched.name}
+            </span>
+          ) : showNotFound ? (
+            <span className="text-[#B84A27] dark:text-[#E47854]">
+              Nieznany kod — np. 5015, 6005, 8004, 7035
+            </span>
+          ) : (
+            <span className="text-[#4B5563] dark:text-[#B4BCC6]">
+              {activeColor.name} ({RAL_CLASSIC_COLORS.length} kolorów RAL)
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function CourtColorConfigurator() {
   const { applyRalToQuote } = useQuoteConfig();
@@ -20,30 +182,49 @@ export function CourtColorConfigurator() {
   const [outer, setOuter] = useState<RalColorOption>(RAL_OUTER_COLORS[0]); // RAL 5013
   const [lines, setLines] = useState<RalColorOption>(RAL_LINE_COLORS[0]); // RAL 9016
   const [activePresetId, setActivePresetId] = useState<string>("melbourne-blue");
+  const [lighting, setLighting] = useState<LightingMode>("daylight");
 
-  const [customInnerCode, setCustomInnerCode] = useState("");
-  const [customOuterCode, setCustomOuterCode] = useState("");
-
-  const effectiveInnerCode = customInnerCode.trim() ? customInnerCode.trim().toUpperCase() : inner.code;
-  const effectiveInnerName = customInnerCode.trim() ? "Własny RAL z palety 200+" : inner.name;
-  const effectiveOuterCode = customOuterCode.trim() ? customOuterCode.trim().toUpperCase() : outer.code;
-  const effectiveOuterName = customOuterCode.trim() ? "Własny RAL z palety 200+" : outer.name;
+  const [customInnerInput, setCustomInnerInput] = useState("");
+  const [customOuterInput, setCustomOuterInput] = useState("");
+  const [customLineInput, setCustomLineInput] = useState("");
 
   const ralSummary = useMemo(
     () =>
-      `Pole gry: ${effectiveInnerCode} (${effectiveInnerName}) | Wybieg: ${effectiveOuterCode} (${effectiveOuterName}) | Linie: ${lines.code} (${lines.name})`,
-    [effectiveInnerCode, effectiveInnerName, effectiveOuterCode, effectiveOuterName, lines]
+      `Pole gry: ${inner.code} (${inner.name}) | Wybieg: ${outer.code} (${outer.name}) | Linie: ${lines.code} (${lines.name})`,
+    [inner, outer, lines]
   );
+
+  const handleCustomInner = (val: string) => {
+    setCustomInnerInput(val);
+    setActivePresetId("");
+    const found = findRalColor(val);
+    if (found) setInner(found);
+  };
+
+  const handleCustomOuter = (val: string) => {
+    setCustomOuterInput(val);
+    setActivePresetId("");
+    const found = findRalColor(val);
+    if (found) setOuter(found);
+  };
+
+  const handleCustomLine = (val: string) => {
+    setCustomLineInput(val);
+    setActivePresetId("");
+    const found = findRalColor(val);
+    if (found) setLines(found);
+  };
 
   const applyPreset = (presetId: string) => {
     const preset = COURT_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
     setActivePresetId(preset.id);
-    setCustomInnerCode("");
-    setCustomOuterCode("");
-    const foundInner = RAL_INNER_COLORS.find((c) => c.code === preset.innerCode);
-    const foundOuter = RAL_OUTER_COLORS.find((c) => c.code === preset.outerCode);
-    const foundLine = RAL_LINE_COLORS.find((c) => c.code === preset.lineCode);
+    setCustomInnerInput("");
+    setCustomOuterInput("");
+    setCustomLineInput("");
+    const foundInner = findRalColor(preset.innerCode);
+    const foundOuter = findRalColor(preset.outerCode);
+    const foundLine = findRalColor(preset.lineCode);
     if (foundInner) setInner(foundInner);
     if (foundOuter) setOuter(foundOuter);
     if (foundLine) setLines(foundLine);
@@ -51,15 +232,15 @@ export function CourtColorConfigurator() {
 
   const handleTransferToQuote = () => {
     trackEvent("apply_ral_to_quote", {
-      inner: effectiveInnerCode,
-      outer: effectiveOuterCode,
+      inner: inner.code,
+      outer: outer.code,
       lines: lines.code,
     });
     applyRalToQuote({
-      innerCode: effectiveInnerCode,
-      innerName: effectiveInnerName,
-      outerCode: effectiveOuterCode,
-      outerName: effectiveOuterName,
+      innerCode: inner.code,
+      innerName: inner.name,
+      outerCode: outer.code,
+      outerName: outer.name,
       lineCode: lines.code,
       lineName: lines.name,
       summary: ralSummary,
@@ -69,368 +250,376 @@ export function CourtColorConfigurator() {
   return (
     <section
       id="konfigurator-ral"
-      className="no-print py-16 lg:py-24 border-b border-[#E2E0DA] dark:border-[#262C34] bg-[#F6F5F2] dark:bg-[#151A20]"
+      className="no-print py-14 lg:py-20 border-b border-[#E2E0DA] dark:border-[#262C34] bg-[#F6F5F2] dark:bg-[#151A20]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Nagłówek sekcji */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-[#E2E0DA] dark:border-[#262C34]">
-          <div className="lg:col-span-8">
-            <div className="font-mono text-xs uppercase tracking-widest text-[#123C69] dark:text-[#4A90D9] mb-2">
-              04 / KONFIGURATOR KOLORYSTYKI RAL
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#E2E0DA] dark:border-[#262C34]">
+          <div>
+            <div className="font-mono text-xs uppercase tracking-widest text-[#123C69] dark:text-[#4A90D9] mb-1.5">
+              02 / KONFIGURATOR KOLORÓW RAL
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141619] dark:text-[#F5F5F3]">
-              Dobierz kolorystykę kortu z palety 200+ RAL
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#141619] dark:text-[#F5F5F3]">
+              Dobierz kolory kortu z pełnej palety {RAL_CLASSIC_COLORS.length} RAL
             </h2>
-            <p className="mt-3 text-base text-[#4B5563] dark:text-[#B4BCC6] max-w-2xl">
-              Niezależny dobór barwy pola gry, wybiegu i linii na rzucie kortu w proporcjach turniejowych ITF. Wybrany zestaw skopiujesz jednym kliknięciem lub przeniesiesz wprost do wyceny.
+            <p className="mt-2 text-sm sm:text-base text-[#4B5563] dark:text-[#B4BCC6]">
+              Kliknij próbkę lub wpisz dowolny kod RAL (np. <code className="font-mono">6005</code>, <code className="font-mono">RAL 5022</code>) — kolor zmieni się natychmiast.
             </p>
           </div>
-          <div className="lg:col-span-4 flex lg:items-end lg:justify-end">
-            <div className="font-mono text-xs text-[#4B5563] dark:text-[#B4BCC6] border border-[#E2E0DA] dark:border-[#262C34] bg-[#FFFFFF] dark:bg-[#0E1114] px-3 py-2">
-              WYMIAR CAŁKOWITY KORTU: 36,57 m × 18,29 m
-            </div>
+
+          {/* Przełącznik oświetlenia */}
+          <div className="inline-flex border border-[#E2E0DA] dark:border-[#262C34] bg-[#FFFFFF] dark:bg-[#0E1114] shrink-0 self-start lg:self-auto">
+            <button
+              type="button"
+              onClick={() => setLighting("daylight")}
+              aria-pressed={lighting === "daylight"}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider cursor-pointer transition-colors ${
+                lighting === "daylight"
+                  ? "bg-[#123C69] dark:bg-[#4A90D9] text-white dark:text-[#0E1114]"
+                  : "text-[#4B5563] dark:text-[#B4BCC6] hover:text-[#141619]"
+              }`}
+            >
+              <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Dzień</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLighting("led")}
+              aria-pressed={lighting === "led"}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider cursor-pointer transition-colors border-l border-[#E2E0DA] dark:border-[#262C34] ${
+                lighting === "led"
+                  ? "bg-[#123C69] dark:bg-[#4A90D9] text-white dark:text-[#0E1114]"
+                  : "text-[#4B5563] dark:text-[#B4BCC6] hover:text-[#141619]"
+              }`}
+            >
+              <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Hala LED</span>
+            </button>
           </div>
         </div>
 
-        {/* Presety jednym kliknięciem */}
-        <div className="mt-8">
-          <div className="font-mono text-xs uppercase tracking-wider text-[#4B5563] dark:text-[#B4BCC6] mb-3">
-            Gotowe konfiguracje turniejowe:
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {COURT_PRESETS.map((preset) => {
-              const isSelected = activePresetId === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => applyPreset(preset.id)}
-                  className={`text-left p-4 border transition-colors cursor-pointer ${
-                    isSelected
-                      ? "bg-[#141619] dark:bg-[#F5F5F3] text-white dark:text-[#0E1114] border-[#141619] dark:border-[#F5F5F3]"
-                      : "bg-[#FFFFFF] dark:bg-[#0E1114] text-[#141619] dark:text-[#F5F5F3] border-[#E2E0DA] dark:border-[#262C34] hover:border-[#123C69] dark:hover:border-[#4A90D9]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="font-bold text-sm">{preset.name}</span>
-                    <span className="font-mono text-[10px] opacity-80">
-                      {preset.innerCode} / {preset.outerCode}
-                    </span>
-                  </div>
-                  <p
-                    className={`text-xs ${
-                      isSelected ? "text-white/80 dark:text-[#0E1114]/80" : "text-[#4B5563] dark:text-[#B4BCC6]"
-                    }`}
-                  >
-                    {preset.description}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Rzut kortu SVG (7 kolumn) + Kontrolki kolorów (5 kolumn) */}
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 border border-[#E2E0DA] dark:border-[#262C34] bg-[#FFFFFF] dark:bg-[#0E1114]">
-          {/* Widok kortu z góry (proporcje ITF: 36.57 x 18.29 => 2:1) */}
-          <div className="lg:col-span-7 p-4 sm:p-6 lg:p-8 border-b lg:border-b-0 lg:border-r border-[#E2E0DA] dark:border-[#262C34] flex flex-col justify-between">
-            <div className="flex items-center justify-between font-mono text-[11px] text-[#4B5563] dark:text-[#B4BCC6] mb-4">
-              <span>RZUT KORTU Z GÓRY (PROPORCJE ITF)</span>
-              <span>DEBEL: 23,77 m × 10,97 m</span>
-            </div>
-
-            <div className="w-full">
-              <svg
-                viewBox="0 0 800 440"
-                className="w-full h-auto border border-[#E2E0DA] dark:border-[#262C34]"
-                role="img"
-                aria-label={`Wizualizacja kolorów kortu: pole gry ${effectiveInnerCode}, wybieg ${effectiveOuterCode}, linie ${lines.code}`}
+        {/* Gotowe presety */}
+        <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {COURT_PRESETS.map((preset) => {
+            const isSelected = activePresetId === preset.id;
+            const pInner = findRalColor(preset.innerCode);
+            const pOuter = findRalColor(preset.outerCode);
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => applyPreset(preset.id)}
+                className={`text-left p-3 border transition-colors cursor-pointer flex items-center gap-3 ${
+                  isSelected
+                    ? "bg-[#141619] dark:bg-[#F5F5F3] text-white dark:text-[#0E1114] border-[#141619] dark:border-[#F5F5F3]"
+                    : "bg-[#FFFFFF] dark:bg-[#0E1114] text-[#141619] dark:text-[#F5F5F3] border-[#E2E0DA] dark:border-[#262C34] hover:border-[#123C69] dark:hover:border-[#4A90D9]"
+                }`}
               >
-                {/* Tło techniczne wokół ogrodzenia */}
-                <rect x="0" y="0" width="800" height="440" fill="#EAE8E1" />
+                <span className="flex w-8 h-8 shrink-0 border border-white/30 overflow-hidden">
+                  <span className="w-1/2 h-full" style={{ backgroundColor: pInner?.hex || "#3472A6" }} />
+                  <span className="w-1/2 h-full" style={{ backgroundColor: pOuter?.hex || "#1F3C61" }} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-bold text-xs sm:text-sm truncate">{preset.name}</span>
+                  <span className="block font-mono text-[10px] opacity-75">
+                    {preset.innerCode.replace("RAL ", "")} / {preset.outerCode.replace("RAL ", "")}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-                {/* Wybieg (Outer court area): 36.57m x 18.29m => przeskalowane na 700 x 350 od x=50, y=45 */}
-                <rect
-                  x="50"
-                  y="45"
-                  width="700"
-                  height="350"
-                  fill={outer.hex}
-                  stroke="#141619"
-                  strokeWidth="2"
-                />
+        {/* DUŻY, REALISTYCZNY RZUT KORTU (pełna szerokość) */}
+        <div className="mt-5 border border-[#141619]/20 dark:border-[#39424E] bg-[#FFFFFF] dark:bg-[#0E1114] p-3 sm:p-5 lg:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#4B5563] dark:text-[#B4BCC6] mb-3">
+            <span>PODGLĄD NAWIERZCHNI AKRYLOWEJ (MAT + ZIARNO KWARCOWE)</span>
+            <span>ITF: 36,57 m × 18,29 m | DEBEL: 23,77 m × 10,97 m</span>
+          </div>
 
-                {/* Pole gry (Inner court): 23.77m x 10.97m => szer: 700*(23.77/36.57)=455, wys: 350*(10.97/18.29)=210 */}
-                {/* Wycentrowane na x=172.5, y=115 */}
-                <rect x="172.5" y="115" width="455" height="210" fill={inner.hex} />
+          <div className="w-full overflow-hidden border border-[#E2E0DA] dark:border-[#262C34]">
+            <svg
+              viewBox="0 0 1000 540"
+              className="w-full h-auto block"
+              role="img"
+              aria-label={`Wizualizacja kolorów kortu: pole gry ${inner.code}, wybieg ${outer.code}, linie ${lines.code}`}
+            >
+              <defs>
+                {/* Naturalne ziarno mineralno-akrylowe (kwarcowe) */}
+                <filter id="ral-acrylic-grain" x="0%" y="0%" width="100%" height="100%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.72"
+                    numOctaves="3"
+                    seed="7"
+                    result="noise"
+                  />
+                  <feColorMatrix
+                    type="matrix"
+                    values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.22 0"
+                    in="noise"
+                    result="monoNoise"
+                  />
+                  <feBlend mode="overlay" in="SourceGraphic" in2="monoNoise" />
+                </filter>
 
-                {/* Linie kortu tenisowego */}
-                <g stroke={lines.hex} fill="none" strokeWidth="3.2">
-                  {/* Zewnętrzny obrys debla */}
-                  <rect x="172.5" y="115" width="455" height="210" />
-                  {/* Korytarze deblowe: singiel 8.23m => 210*(8.23/10.97)=157.5 => odsunięcie 26.25 z góry i z dołu */}
-                  <line x1="172.5" y1="141.25" x2="627.5" y2="141.25" />
-                  <line x1="172.5" y1="298.75" x2="627.5" y2="298.75" />
-                  {/* Linie serwisowe: 6.40m od siatki => 455*(6.40/23.77)=122.5 */}
-                  <line x1="277.5" y1="141.25" x2="277.5" y2="298.75" />
-                  <line x1="522.5" y1="141.25" x2="522.5" y2="298.75" />
-                  {/* Środkowa linia serwisowa */}
-                  <line x1="277.5" y1="220" x2="522.5" y2="220" />
-                  {/* Znaczniki środka linii końcowych */}
-                  <line x1="172.5" y1="220" x2="184" y2="220" />
-                  <line x1="616" y1="220" x2="627.5" y2="220" />
-                </g>
+                {/* Drobna tekstura podłoża betonowego wokół kortu */}
+                <filter id="ral-apron-grain" x="0%" y="0%" width="100%" height="100%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.55"
+                    numOctaves="2"
+                    seed="12"
+                    result="n"
+                  />
+                  <feColorMatrix
+                    type="matrix"
+                    values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.14 0"
+                  />
+                </filter>
 
-                {/* Siatka tenisowa w osi kortu (x = 400) */}
-                <line
-                  x1="400"
-                  y1="100"
-                  x2="400"
-                  y2="340"
-                  stroke="#141619"
-                  strokeWidth="4"
-                  strokeDasharray="6 3"
-                />
-                <circle cx="400" cy="100" r="4.5" fill="#141619" stroke="#FFFFFF" strokeWidth="1.5" />
-                <circle cx="400" cy="340" r="4.5" fill="#141619" stroke="#FFFFFF" strokeWidth="1.5" />
+                {/* Naturalne światło dzienne — lekki gradient kątowy */}
+                <linearGradient id="ral-daylight-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.16" />
+                  <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.03" />
+                  <stop offset="100%" stopColor="#0E1114" stopOpacity="0.20" />
+                </linearGradient>
 
-                {/* Linie wymiarowe architektoniczne */}
-                <g stroke="#141619" strokeWidth="1">
-                  {/* Wymiar poziomy 36,57 m */}
-                  <line x1="50" y1="26" x2="750" y2="26" />
-                  <line x1="50" y1="20" x2="50" y2="32" />
-                  <line x1="750" y1="20" x2="750" y2="32" />
-                  {/* Wymiar pionowy 18,29 m */}
-                  <line x1="26" y1="45" x2="26" y2="395" />
-                  <line x1="20" y1="45" x2="32" y2="45" />
-                  <line x1="20" y1="395" x2="32" y2="395" />
-                </g>
-                <rect x="355" y="16" width="90" height="18" fill="#EAE8E1" />
-                <text
-                  x="400"
-                  y="29"
-                  textAnchor="middle"
-                  fill="#141619"
-                  style={{ fontFamily: "var(--font-ibm-plex-mono)", fontSize: "11px", fontWeight: 600 }}
-                >
-                  36,57 m
-                </text>
-                <text
-                  x="19"
-                  y="220"
-                  transform="rotate(-90 19 220)"
-                  textAnchor="middle"
-                  fill="#141619"
-                  style={{ fontFamily: "var(--font-ibm-plex-mono)", fontSize: "11px", fontWeight: 600 }}
-                >
-                  18,29 m
-                </text>
+                {/* Hala LED — skupione oświetlenie z opraw sufitowych */}
+                <radialGradient id="ral-led-left" cx="30%" cy="50%" r="48%">
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
+                  <stop offset="65%" stopColor="#FFFFFF" stopOpacity="0.03" />
+                  <stop offset="100%" stopColor="#0A0E14" stopOpacity="0.30" />
+                </radialGradient>
+                <radialGradient id="ral-led-right" cx="70%" cy="50%" r="48%">
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
+                  <stop offset="65%" stopColor="#FFFFFF" stopOpacity="0.03" />
+                  <stop offset="100%" stopColor="#0A0E14" stopOpacity="0.30" />
+                </radialGradient>
 
-                {/* Dolne oznaczenia wybranych RAL */}
-                <rect x="50" y="406" width="700" height="24" fill="#FFFFFF" stroke="#C8C4BA" strokeWidth="1" />
-                <text
-                  x="62"
-                  y="422"
-                  fill="#141619"
-                  style={{ fontFamily: "var(--font-ibm-plex-mono)", fontSize: "10.5px" }}
-                >
-                  POLE: {effectiveInnerCode} | WYBIEG: {effectiveOuterCode} | LINIE: {lines.code}
-                </text>
-              </svg>
+                {/* Cień rzucany przez siatkę */}
+                <linearGradient id="ral-net-shadow" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#0E1114" stopOpacity="0.36" />
+                  <stop offset="100%" stopColor="#0E1114" stopOpacity="0" />
+                </linearGradient>
+
+                {/* Delikatna winieta matująca */}
+                <linearGradient id="ral-outer-depth" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#0E1114" stopOpacity="0.10" />
+                  <stop offset="12%" stopColor="#0E1114" stopOpacity="0" />
+                  <stop offset="88%" stopColor="#0E1114" stopOpacity="0" />
+                  <stop offset="100%" stopColor="#0E1114" stopOpacity="0.14" />
+                </linearGradient>
+
+                {/* Wzór siatki tenisowej */}
+                <pattern id="ral-net-mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M 6 0 L 0 0 0 6" fill="none" stroke="#1F2429" strokeWidth="0.6" opacity="0.55" />
+                </pattern>
+              </defs>
+
+              {/* Otoczenie betonowe / opaska zewnętrzna */}
+              <rect x="0" y="0" width="1000" height="540" fill="#DCD9D0" />
+              <rect x="0" y="0" width="1000" height="540" fill="#8C8980" opacity="0.16" filter="url(#ral-apron-grain)" />
+
+              {/* Cień krawężnika wokół kortu */}
+              <rect x="66" y="56" width="880" height="440" fill="#0E1114" opacity="0.16" />
+
+              {/* Obramowanie stalowo-betonowe / linia ogrodzenia */}
+              <rect x="58" y="48" width="884" height="444" fill="#C9C5BA" stroke="#4B5563" strokeWidth="1.5" />
+
+              {/* WYBIEG (Outer area): 880 × 440 px => dokładnie 2:1 (36,57 m × 18,29 m) */}
+              <g filter="url(#ral-acrylic-grain)">
+                <rect x="60" y="50" width="880" height="440" fill={outer.hex} />
+                {/* POLE GRY (Inner area): 23.77/36.57*880=572, 10.97/18.29*440=264 */}
+                <rect x="214" y="138" width="572" height="264" fill={inner.hex} />
+              </g>
+
+              {/* Naturalna warstwa matująca (lekko tłumi nasycenie jak prawdziwy pigment akrylowy) */}
+              <rect x="60" y="50" width="880" height="440" fill="#E8E4DA" opacity="0.06" />
+
+              {/* Warstwa oświetlenia */}
+              {lighting === "daylight" ? (
+                <>
+                  <rect x="60" y="50" width="880" height="440" fill="url(#ral-daylight-sheen)" />
+                  <rect x="60" y="50" width="880" height="440" fill="url(#ral-outer-depth)" />
+                </>
+              ) : (
+                <>
+                  <rect x="60" y="50" width="880" height="440" fill="#0B1118" opacity="0.16" />
+                  <rect x="60" y="50" width="880" height="440" fill="url(#ral-led-left)" />
+                  <rect x="60" y="50" width="880" height="440" fill="url(#ral-led-right)" />
+                </>
+              )}
+
+              {/* Subtelne cieniowanie przy krawędziach pola gry */}
+              <rect
+                x="214"
+                y="138"
+                width="572"
+                height="264"
+                fill="none"
+                stroke="#0E1114"
+                strokeOpacity="0.16"
+                strokeWidth="3"
+              />
+
+              {/* Linie kortu tenisowego (dokładne proporcje ITF) */}
+              <g stroke={lines.hex} fill="none" strokeWidth="4" strokeLinecap="square">
+                {/* Zewnętrzny obrys debla */}
+                <rect x="214" y="138" width="572" height="264" />
+                {/* Linie singlowe: 8.23/10.97*264 = 198 => margines 33 px */}
+                <line x1="214" y1="171" x2="786" y2="171" />
+                <line x1="214" y1="369" x2="786" y2="369" />
+                {/* Linie serwisowe: 6.40/23.77*572 = 154 px od siatki (x=500) */}
+                <line x1="346" y1="171" x2="346" y2="369" />
+                <line x1="654" y1="171" x2="654" y2="369" />
+                {/* Środkowa linia serwisowa */}
+                <line x1="346" y1="270" x2="654" y2="270" />
+                {/* Znaczniki środka linii końcowych */}
+                <line x1="214" y1="270" x2="229" y2="270" />
+                <line x1="771" y1="270" x2="786" y2="270" />
+              </g>
+
+              {/* Cień siatki na nawierzchni */}
+              <rect
+                x="500"
+                y="122"
+                width={lighting === "daylight" ? "26" : "10"}
+                height="296"
+                fill="url(#ral-net-shadow)"
+              />
+
+              {/* Siatka tenisowa */}
+              <rect x="497" y="120" width="6" height="300" fill="url(#ral-net-mesh)" />
+              <line x1="500" y1="120" x2="500" y2="420" stroke="#F4F3EE" strokeWidth="3.5" />
+              <line x1="498" y1="120" x2="498" y2="420" stroke="#181A1D" strokeWidth="1" opacity="0.55" />
+              {/* Środkowy pas naciągowy */}
+              <rect x="496" y="267" width="8" height="6" fill="#F4F3EE" stroke="#141619" strokeWidth="0.6" />
+              {/* Słupki siatki z cieniami */}
+              <circle cx="504" cy="123" r="6" fill="#0E1114" opacity="0.3" />
+              <circle cx="504" cy="423" r="6" fill="#0E1114" opacity="0.3" />
+              <circle cx="500" cy="120" r="6" fill="#1F242A" stroke="#F5F5F3" strokeWidth="1.5" />
+              <circle cx="500" cy="420" r="6" fill="#1F242A" stroke="#F5F5F3" strokeWidth="1.5" />
+
+              {/* Linie wymiarowe architektoniczne */}
+              <g stroke="#2C3035" strokeWidth="1">
+                <line x1="60" y1="28" x2="940" y2="28" />
+                <line x1="60" y1="20" x2="60" y2="36" />
+                <line x1="940" y1="20" x2="940" y2="36" />
+                <line x1="28" y1="50" x2="28" y2="490" />
+                <line x1="20" y1="50" x2="36" y2="50" />
+                <line x1="20" y1="490" x2="36" y2="490" />
+              </g>
+              <rect x="448" y="16" width="104" height="22" fill="#DCD9D0" />
+              <text
+                x="500"
+                y="31"
+                textAnchor="middle"
+                fill="#141619"
+                style={{ fontFamily: "var(--font-mono)", fontSize: "12px", fontWeight: 700 }}
+              >
+                36,57 m
+              </text>
+              <text
+                x="19"
+                y="270"
+                transform="rotate(-90 19 270)"
+                textAnchor="middle"
+                fill="#141619"
+                style={{ fontFamily: "var(--font-mono)", fontSize: "12px", fontWeight: 700 }}
+              >
+                18,29 m
+              </text>
+
+              {/* Dolny pasek legendy na rysunku */}
+              <rect x="60" y="502" width="880" height="26" fill="#141619" />
+              <text
+                x="76"
+                y="519"
+                fill="#F5F5F3"
+                style={{ fontFamily: "var(--font-mono)", fontSize: "11px" }}
+              >
+                POLE: {inner.code} ({inner.name})   |   WYBIEG: {outer.code} ({outer.name})   |   LINIE: {lines.code}
+              </text>
+              <text
+                x="924"
+                y="519"
+                textAnchor="end"
+                fill="#9CA3AF"
+                style={{ fontFamily: "var(--font-mono)", fontSize: "10px" }}
+              >
+                {lighting === "daylight" ? "ŚWIATŁO DZIENNE" : "HALA LED"}
+              </text>
+            </svg>
+          </div>
+
+          {/* 3 kolumny kontrolek kolorów pod kortem */}
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <RalZoneControl
+              id="ral-input-inner"
+              label="01 / Pole gry"
+              activeColor={inner}
+              quickColors={RAL_INNER_COLORS}
+              customValue={customInnerInput}
+              onCustomChange={handleCustomInner}
+              onPickColor={(c) => {
+                setInner(c);
+                setCustomInnerInput(c.code);
+                setActivePresetId("");
+              }}
+              placeholder="Wpisz kod, np. 5022 lub zieleń"
+            />
+
+            <RalZoneControl
+              id="ral-input-outer"
+              label="02 / Wybieg"
+              activeColor={outer}
+              quickColors={RAL_OUTER_COLORS}
+              customValue={customOuterInput}
+              onCustomChange={handleCustomOuter}
+              onPickColor={(c) => {
+                setOuter(c);
+                setCustomOuterInput(c.code);
+                setActivePresetId("");
+              }}
+              placeholder="Wpisz kod, np. 7035 lub 6009"
+            />
+
+            <RalZoneControl
+              id="ral-input-lines"
+              label="03 / Linie gry"
+              activeColor={lines}
+              quickColors={RAL_LINE_COLORS}
+              customValue={customLineInput}
+              onCustomChange={handleCustomLine}
+              onPickColor={(c) => {
+                setLines(c);
+                setCustomLineInput(c.code);
+                setActivePresetId("");
+              }}
+              placeholder="Wpisz kod, np. 9016 lub 1023"
+              lineStyle
+            />
+          </div>
+
+          {/* Pasek podsumowania i akcji */}
+          <div className="mt-4 p-4 border border-[#E2E0DA] dark:border-[#262C34] bg-[#F6F5F2] dark:bg-[#151A20] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="font-mono text-xs text-[#141619] dark:text-[#F5F5F3]">
+              {ralSummary}
             </div>
-
-            {/* Pasek podsumowania i kopiowania RAL */}
-            <div className="mt-5 p-4 border border-[#E2E0DA] dark:border-[#262C34] bg-[#F6F5F2] dark:bg-[#151A20] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="font-mono text-xs text-[#141619] dark:text-[#F5F5F3]">
-                {ralSummary}
-              </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <CopyButton
                 value={ralSummary}
-                label="Kopiuj kody RAL"
+                label="Kopiuj RAL"
                 ariaLabel="Skopiuj wybrane kody RAL"
-                className="shrink-0"
               />
-            </div>
-          </div>
-
-          {/* Prawa kolumna: Niezależny wybór 3 stref */}
-          <div className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-6">
-            <div className="space-y-6">
-              {/* 1. Pole gry */}
-              <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="font-mono text-xs uppercase tracking-wider font-semibold text-[#141619] dark:text-[#F5F5F3]">
-                    01 / Kolor pola gry
-                  </span>
-                  <span className="font-mono text-xs text-[#123C69] dark:text-[#4A90D9]">
-                    {effectiveInnerCode}
-                  </span>
-                </div>
-                <div className="grid grid-cols-4 gap-2">
-                  {RAL_INNER_COLORS.map((color) => {
-                    const selected = !customInnerCode && inner.code === color.code;
-                    return (
-                      <button
-                        key={color.code}
-                        type="button"
-                        onClick={() => {
-                          setInner(color);
-                          setCustomInnerCode("");
-                          setActivePresetId("");
-                        }}
-                        title={`${color.code} ${color.name}`}
-                        aria-label={`Pole gry ${color.code} ${color.name}`}
-                        className={`p-1.5 border text-left transition-colors cursor-pointer ${
-                          selected
-                            ? "border-[#141619] dark:border-[#F5F5F3] bg-[#F6F5F2] dark:bg-[#151A20]"
-                            : "border-[#E2E0DA] dark:border-[#262C34] hover:border-[#123C69]"
-                        }`}
-                      >
-                        <div
-                          className="h-6 w-full flex items-center justify-center mb-1"
-                          style={{ backgroundColor: color.hex }}
-                        >
-                          {selected && <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />}
-                        </div>
-                        <span className="block font-mono text-[10px] text-[#141619] dark:text-[#F5F5F3]">
-                          {color.code}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="mt-2">
-                  <input
-                    type="text"
-                    value={customInnerCode}
-                    onChange={(e) => {
-                      setCustomInnerCode(e.target.value);
-                      setActivePresetId("");
-                    }}
-                    placeholder="Lub wpisz dowolny kod z 200+ RAL (np. RAL 5022)"
-                    aria-label="Własny kod RAL dla pola gry"
-                    className="w-full px-3 py-1.5 font-mono text-xs border border-[#E2E0DA] dark:border-[#262C34] bg-[#F6F5F2] dark:bg-[#151A20] text-[#141619] dark:text-[#F5F5F3] placeholder:text-[#6B7280] focus:border-[#123C69] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              {/* 2. Wybieg */}
-              <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="font-mono text-xs uppercase tracking-wider font-semibold text-[#141619] dark:text-[#F5F5F3]">
-                    02 / Kolor wybiegu
-                  </span>
-                  <span className="font-mono text-xs text-[#123C69] dark:text-[#4A90D9]">
-                    {effectiveOuterCode}
-                  </span>
-                </div>
-                <div className="grid grid-cols-4 gap-2">
-                  {RAL_OUTER_COLORS.map((color) => {
-                    const selected = !customOuterCode && outer.code === color.code;
-                    return (
-                      <button
-                        key={color.code}
-                        type="button"
-                        onClick={() => {
-                          setOuter(color);
-                          setCustomOuterCode("");
-                          setActivePresetId("");
-                        }}
-                        title={`${color.code} ${color.name}`}
-                        aria-label={`Wybieg ${color.code} ${color.name}`}
-                        className={`p-1.5 border text-left transition-colors cursor-pointer ${
-                          selected
-                            ? "border-[#141619] dark:border-[#F5F5F3] bg-[#F6F5F2] dark:bg-[#151A20]"
-                            : "border-[#E2E0DA] dark:border-[#262C34] hover:border-[#123C69]"
-                        }`}
-                      >
-                        <div
-                          className="h-6 w-full flex items-center justify-center mb-1"
-                          style={{ backgroundColor: color.hex }}
-                        >
-                          {selected && <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />}
-                        </div>
-                        <span className="block font-mono text-[10px] text-[#141619] dark:text-[#F5F5F3]">
-                          {color.code}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="mt-2">
-                  <input
-                    type="text"
-                    value={customOuterCode}
-                    onChange={(e) => {
-                      setCustomOuterCode(e.target.value);
-                      setActivePresetId("");
-                    }}
-                    placeholder="Lub wpisz dowolny kod z 200+ RAL (np. RAL 7035)"
-                    aria-label="Własny kod RAL dla wybiegu"
-                    className="w-full px-3 py-1.5 font-mono text-xs border border-[#E2E0DA] dark:border-[#262C34] bg-[#F6F5F2] dark:bg-[#151A20] text-[#141619] dark:text-[#F5F5F3] placeholder:text-[#6B7280] focus:border-[#123C69] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              {/* 3. Linie */}
-              <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="font-mono text-xs uppercase tracking-wider font-semibold text-[#141619] dark:text-[#F5F5F3]">
-                    03 / Kolor linii gry
-                  </span>
-                  <span className="font-mono text-xs text-[#123C69] dark:text-[#4A90D9]">
-                    {lines.code}
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {RAL_LINE_COLORS.map((color) => {
-                    const selected = lines.code === color.code;
-                    return (
-                      <button
-                        key={color.code}
-                        type="button"
-                        onClick={() => {
-                          setLines(color);
-                          setActivePresetId("");
-                        }}
-                        title={`${color.code} ${color.name}`}
-                        aria-label={`Linie ${color.code} ${color.name}`}
-                        className={`p-1.5 border text-left transition-colors cursor-pointer ${
-                          selected
-                            ? "border-[#141619] dark:border-[#F5F5F3] bg-[#F6F5F2] dark:bg-[#151A20]"
-                            : "border-[#E2E0DA] dark:border-[#262C34] hover:border-[#123C69]"
-                        }`}
-                      >
-                        <div
-                          className="h-5 w-full border border-[#C8C4BA] flex items-center justify-center mb-1"
-                          style={{ backgroundColor: color.hex }}
-                        >
-                          {selected && (
-                            <Check
-                              className={`w-3 h-3 ${color.isLightText ? "text-white" : "text-[#141619]"}`}
-                              aria-hidden="true"
-                            />
-                          )}
-                        </div>
-                        <span className="block font-mono text-[10px] text-[#141619] dark:text-[#F5F5F3]">
-                          {color.code}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* CTA Przenieś kolory do wyceny */}
-            <div className="pt-4 border-t border-[#E2E0DA] dark:border-[#262C34]">
               <button
                 type="button"
                 onClick={handleTransferToQuote}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#B84A27] dark:bg-[#D8623B] text-white font-mono text-xs font-semibold uppercase tracking-wider border border-[#B84A27] dark:border-[#D8623B] hover:bg-[#123C69] hover:border-[#123C69] dark:hover:bg-[#4A90D9] dark:hover:border-[#4A90D9] dark:hover:text-[#0E1114] transition-colors cursor-pointer group"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#B84A27] dark:bg-[#D8623B] text-white font-mono text-xs font-semibold uppercase tracking-wider border border-[#B84A27] dark:border-[#D8623B] hover:bg-[#123C69] hover:border-[#123C69] dark:hover:bg-[#4A90D9] dark:hover:border-[#4A90D9] dark:hover:text-[#0E1114] transition-colors cursor-pointer group"
               >
                 <span>Przenieś kolory do wyceny</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </button>
             </div>
           </div>

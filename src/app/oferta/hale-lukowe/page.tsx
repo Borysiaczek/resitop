@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getServiceBySlug } from "@/data/services";
 import { OfferSubpageTemplate } from "@/components/oferta/OfferSubpageTemplate";
+import { getCachedSiteContent } from "@/lib/cms";
 
 const pillar = getServiceBySlug("hale-lukowe");
 
@@ -10,14 +11,15 @@ export const metadata: Metadata = {
   description: pillar?.seoDescription,
 };
 
-export default function HaleLukowePage() {
+export default async function HaleLukowePage() {
   if (!pillar) notFound();
+  const content = await getCachedSiteContent();
 
   return (
     <OfferSubpageTemplate
       pillar={pillar}
       formDefaultType="Hala łukowa tenisowa lub padlowa"
-      heroImage="/images/case-hall.jpg"
+      heroImage={content.photos.offerImages.haleLukowe}
       heroImageAlt="Wnętrze hali łukowej z drewna klejonego BSH na dwa korty tenisowe"
       extraContent={
         <section className="no-print border-b border-[#E2E0DA] dark:border-[#262C34]">
